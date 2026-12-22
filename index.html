@@ -59,7 +59,7 @@ nav button.on{color:var(--brand)}nav button.on i{background:var(--soft)}
 #toast{position:fixed;left:16px;right:16px;bottom:96px;background:#15211f;color:#fff;padding:12px;border-radius:12px;display:none;text-align:center;z-index:9}
 video{width:100%;border-radius:12px}
 #printArea{display:none}
-@media print{body{padding:0;background:#fff}body>*{display:none!important}#printArea{display:block!important}#printArea img{width:100%}@page{margin:0}}
+@media print{html,body,body.has-cart{height:auto!important;margin:0!important;padding:0!important;background:#fff!important}body>*{display:none!important}#printArea{display:block!important}#printArea img{display:block;width:100%;height:auto;break-inside:avoid}}
 /* ---- โฉมใหม่ ---- */
 :root{--bg:#eef3f2;--line:#e3eae8;--shadow:0 2px 8px #0f1e1c0f,0 1px 2px #0f1e1c0a}
 body{background:radial-gradient(900px 400px at 100% -10%,color-mix(in srgb,var(--brand) 14%,transparent),transparent),var(--bg);background-attachment:fixed}
@@ -1368,6 +1368,7 @@ return{QR:M.index,L:M.QRErrorCorrectLevel}})();
 'use strict';
 /* ---------- ภาษา: ใช้ข้อความไทยเป็นคีย์ ---------- */
 const LO={
+'ไม่เปิดแอป RawBT? ติดตั้งแอป RawBT จาก Play Store ก่อน':'ບໍ່ເປີດແອັບ RawBT? ຕິດຕັ້ງແອັບ RawBT ຈາກ Play Store ກ່ອນ','วิธีต่อ: จับคู่เครื่องพิมพ์ในตั้งค่าบลูทูธของ Android (รหัส 0000 หรือ 1234) แล้วเปิดแอป RawBT เลือกเครื่องพิมพ์บลูทูธและกระดาษ 58 มม.':'ວິທີຕໍ່: ຈັບຄູ່ເຄື່ອງພິມໃນຕັ້ງຄ່າບລູທູດຂອງ Android (ລະຫັດ 0000 ຫຼື 1234) ແລ້ວເປີດແອັບ RawBT ເລືອກເຄື່ອງພິມບລູທູດ ແລະ ເຈ້ຍ 58 ມມ.','บลูทูธ ผ่านแอป RawBT (แนะนำ)':'ບລູທູດ ຜ່ານແອັບ RawBT (ແນະນຳ)','ระบบพิมพ์ของเครื่อง (Wi-Fi / AirPrint)':'ລະບົບພິມຂອງເຄື່ອງ (Wi-Fi / AirPrint)',
 'เพิ่มหมวดหมู่':'ເພີ່ມໝວດໝູ່','หมวดใหม่':'ໝວດໃໝ່','ชื่อหมวดหมู่':'ຊື່ໝວດໝູ່','เลือกไอคอน':'ເລືອກໄອຄອນ','เพิ่ม':'ເພີ່ມ','ใส่ชื่อหมวด':'ໃສ່ຊື່ໝວດ','มีหมวดนี้แล้ว':'ມີໝວດນີ້ແລ້ວ',
 'ส่วนลด':'ສ່ວນຫຼຸດ','ไม่ลด':'ບໍ່ຫຼຸດ','ยอดก่อนลด':'ຍອດກ່ອນຫຼຸດ',
 'ร้านของฉัน':'ຮ້ານຂອງຂ້ອຍ','ร้านมือถือของฉัน':'ຮ້ານມືຖືຂອງຂ້ອຍ','ขอบคุณที่อุดหนุน':'ຂອບໃຈທີ່ອຸດໜູນ',
@@ -1398,7 +1399,7 @@ const when=t=>new Date(t).toLocaleString(lang==='th'?'th-TH':'en-GB');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEF={grocery:{shop:'ຮ້ານ ເອື້ອຍໝີ',cats:'ของแห้ง, ขนม, เครื่องดื่ม, แอลกอฮอล์, ของทำมือ'},phone:{shop:'ນ້ອຍ ໂມບາຍ',cats:'เคสและฟิล์ม, ที่ชาร์จและสาย, หูฟัง, อะไหล่, บริการ'}};
-const defaults=()=>({cur:'₭',paper:384,print:'system',oversell:false,low:5,footer:'ขอบคุณที่อุดหนุน',...DEF[mode]});
+const defaults=()=>({cur:'₭',paper:384,print:'rawbt',oversell:false,low:5,footer:'ขอบคุณที่อุดหนุน',...DEF[mode]});
 let db, products=[], sales=[], jobs=[], cart=[], tab='sell', query='', cat='', jobFilter='open', cfg=defaults();
 const catList=()=>[...new Set([...cfg.cats.split(',').map(x=>x.trim()).filter(Boolean),'อื่นๆ'])];
 const catOf=p=>catList().includes(p.cat)?p.cat:'อื่นๆ';
@@ -1414,7 +1415,7 @@ const tx=(stores,fn)=>new Promise((ok,no)=>{const t=db.transaction(stores,'readw
 const all=s=>new Promise((ok,no)=>{const r=db.transaction(s).objectStore(s).getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const one=(s,k)=>new Promise(ok=>{const r=db.transaction(s).objectStore(s).get(k);r.onsuccess=()=>ok(r.result)});
 const put=(store,obj)=>tx([store],t=>t.objectStore(store).put(obj));
-async function load(){products=await all('products');sales=(await all('sales')).sort((a,b)=>b.id-a.id);jobs=(await all('jobs')).sort((a,b)=>b.id-a.id);cfg={...defaults(),...await one('meta','cfg')};if(['ร้านของฉัน','ร้านมือถือของฉัน'].includes(cfg.shop))cfg.shop=DEF[mode].shop}
+async function load(){products=await all('products');sales=(await all('sales')).sort((a,b)=>b.id-a.id);jobs=(await all('jobs')).sort((a,b)=>b.id-a.id);cfg={...defaults(),...await one('meta','cfg')};if(['ร้านของฉัน','ร้านมือถือของฉัน'].includes(cfg.shop))cfg.shop=DEF[mode].shop;if(!cfg.pm)cfg.print='rawbt'}
 
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600)}
 function modal(html){$('#box').innerHTML=html;$('#modal').style.display='flex'}
@@ -1633,7 +1634,12 @@ async function btPrint(c){if(btBusy)return toast(T('กำลังพิมพ�
 function printSale(s){printCanvas(receipt(s))}
 function printCanvas(c){
  if(cfg.print==='ble')return btPrint(c);
- if(cfg.print==='rawbt'){location.href='rawbt:base64,'+escpos(c);return}
+ if(cfg.print==='rawbt'){let left=false;const f=()=>{if(document.hidden)left=true};document.addEventListener('visibilitychange',f);
+  setTimeout(()=>{document.removeEventListener('visibilitychange',f);if(!left)toast(T('ไม่เปิดแอป RawBT? ติดตั้งแอป RawBT จาก Play Store ก่อน'))},2500);
+  location.href='rawbt:base64,'+escpos(c);return}
+ // หน้าเดียวตามความกว้างม้วนกระดาษ ความยาวตามบิล
+ let st=$('#pg');if(!st){st=document.createElement('style');st.id='pg';document.head.append(st)}
+ st.textContent='@page{size:'+(cfg.paper===576?80:58)+'mm '+Math.ceil(c.height/c.width*(cfg.paper===576?80:58))+'mm;margin:0}';
  const img=new Image();img.onload=()=>window.print();img.src=c.toDataURL();$('#printArea').replaceChildren(img)}
 
 /* ---------- สติกเกอร์ บาร์โค้ด / QR ---------- */
@@ -1668,14 +1674,14 @@ function download(name,text,type){const a=document.createElement('a');a.href=URL
 function settingsView(){const opt=(v,t,cur)=>`<option value="${v}" ${v==cur?'selected':''}>${T(t)}</option>`;
  $('#view').innerHTML=`<div class="card"><label>${T('ชื่อร้าน')}</label><input id="shop" value="${esc(T(cfg.shop))}"><label>${T('สกุลเงิน')}</label><select id="cur">${opt('₭','กีบ ₭',cfg.cur)}${opt('บาท','บาท',cfg.cur)}</select>
  <label>${T('ขนาดกระดาษ')}</label><select id="paper">${opt(384,'58 มม.',cfg.paper)}${opt(576,'80 มม.',cfg.paper)}</select>
- <label>${T('วิธีพิมพ์')}</label><select id="print">${opt('system','ระบบพิมพ์ของเครื่อง',cfg.print)}${opt('ble','บลูทูธโดยตรง (เครื่องพิมพ์ BLE)',cfg.print)}${opt('rawbt','แอป RawBT (เครื่องพิมพ์ความร้อน บลูทูธ/USB)',cfg.print)}</select>
- <label>${T('เตือนเมื่อสต๊อกเหลือไม่เกิน')}</label><input id="low" type="number" value="${cfg.low}"><label>${T('หมวดหมู่สินค้า (คั่นด้วยจุลภาค ,)')}</label><input id="cats" value="${esc(cfg.cats)}"><label>${T('ข้อความท้ายใบเสร็จ')}</label><input id="footer" value="${esc(T(cfg.footer))}">
+ <label>${T('วิธีพิมพ์')}</label><select id="print">${opt('rawbt','บลูทูธ ผ่านแอป RawBT (แนะนำ)',cfg.print)}${opt('ble','บลูทูธโดยตรง (เครื่องพิมพ์ BLE)',cfg.print)}${opt('system','ระบบพิมพ์ของเครื่อง (Wi-Fi / AirPrint)',cfg.print)}</select>
+ <p class="mute">${T('วิธีต่อ: จับคู่เครื่องพิมพ์ในตั้งค่าบลูทูธของ Android (รหัส 0000 หรือ 1234) แล้วเปิดแอป RawBT เลือกเครื่องพิมพ์บลูทูธและกระดาษ 58 มม.')}</p><label>${T('เตือนเมื่อสต๊อกเหลือไม่เกิน')}</label><input id="low" type="number" value="${cfg.low}"><label>${T('หมวดหมู่สินค้า (คั่นด้วยจุลภาค ,)')}</label><input id="cats" value="${esc(cfg.cats)}"><label>${T('ข้อความท้ายใบเสร็จ')}</label><input id="footer" value="${esc(T(cfg.footer))}">
  <label class="row"><input type="checkbox" id="oversell" ${cfg.oversell?'checked':''}> ${T('อนุญาตให้ขายเกินสต๊อก')}</label><button class="pri wide" id="save">${T('บันทึก')}</button>
  <button id="test" class="wide">${T('ทดสอบพิมพ์')}</button></div>
  <div class="card"><b>${T('สำรองข้อมูล')}</b><p class="mute">${T('ข้อมูลอยู่ในเครื่องนี้เท่านั้น ควรสำรองทุกวัน')}</p><button id="exp">${T('ดาวน์โหลดไฟล์สำรอง')}</button><label>${T('กู้คืนจากไฟล์สำรอง')}</label><input type="file" id="imp" accept=".json"></div>`;
  // ค่าเริ่มต้นที่ไม่ได้แก้จะเก็บเป็นคีย์เดิม เพื่อให้เปลี่ยนภาษาตามได้
  const keep=(v,old)=>v===T(old)?old:v;
- $('#save').onclick=async()=>{cat='';cfg={cats:$('#cats').value,shop:keep($('#shop').value.trim()||DEF[mode].shop,cfg.shop),cur:$('#cur').value,paper:Number($('#paper').value),print:$('#print').value,low:Number($('#low').value),footer:keep($('#footer').value,cfg.footer),oversell:$('#oversell').checked};await tx(['meta'],t=>t.objectStore('meta').put(cfg,'cfg'));await load();render();toast(T('บันทึกแล้ว'))};
+ $('#save').onclick=async()=>{cat='';cfg={...cfg,pm:1,cats:$('#cats').value,shop:keep($('#shop').value.trim()||DEF[mode].shop,cfg.shop),cur:$('#cur').value,paper:Number($('#paper').value),print:$('#print').value,low:Number($('#low').value),footer:keep($('#footer').value,cfg.footer),oversell:$('#oversell').checked};await tx(['meta'],t=>t.objectStore('meta').put(cfg,'cfg'));await load();render();toast(T('บันทึกแล้ว'))};
  $('#test').onclick=()=>printSale({id:Date.now(),items:[{name:'ทดสอบ ภาษาไทย ທົດສອບ ພາສາລາວ',qty:1,price:1000}],total:1000,paid:1000,change:0});
  $('#exp').onclick=()=>download(`pos-backup-${mode}-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify({mode,products,sales,jobs,cfg}),'application/json');
  $('#imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.products)||!Array.isArray(d.sales))throw 0;
