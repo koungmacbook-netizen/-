@@ -1368,6 +1368,10 @@ return{QR:M.index,L:M.QRErrorCorrectLevel}})();
 'use strict';
 /* ---------- ภาษา: ใช้ข้อความไทยเป็นคีย์ ---------- */
 const LO={
+'USB (คอมพิวเตอร์)':'USB (ຄອມພິວເຕີ)','พอร์ต COM / บลูทูธบนคอมพิวเตอร์':'ພອດ COM / ບລູທູດໃນຄອມພິວເຕີ','เลือกเครื่องพิมพ์ใหม่':'ເລືອກເຄື່ອງພິມໃໝ່','เชื่อมต่อเครื่องพิมพ์แล้ว':'ເຊື່ອມຕໍ່ເຄື່ອງພິມແລ້ວ','วิธีพิมพ์นี้ไม่ต้องเลือกเครื่อง':'ວິທີພິມນີ້ບໍ່ຕ້ອງເລືອກເຄື່ອງ',
+'เบราว์เซอร์นี้ต่อ USB โดยตรงไม่ได้ ใช้ Chrome หรือ Edge บนคอมพิวเตอร์':'ບຣາວເຊີນີ້ຕໍ່ USB ໂດຍກົງບໍ່ໄດ້ ໃຊ້ Chrome ຫຼື Edge ໃນຄອມພິວເຕີ','เบราว์เซอร์นี้ต่อพอร์ต COM ไม่ได้ ใช้ Chrome หรือ Edge บนคอมพิวเตอร์':'ບຣາວເຊີນີ້ຕໍ່ພອດ COM ບໍ່ໄດ້ ໃຊ້ Chrome ຫຼື Edge ໃນຄອມພິວເຕີ','ไม่พบช่องส่งข้อมูล USB ของเครื่องพิมพ์นี้':'ບໍ່ພົບຊ່ອງສົ່ງຂໍ້ມູນ USB ຂອງເຄື່ອງພິມນີ້',
+'Windows ใช้เครื่องพิมพ์นี้อยู่ ให้เลือกวิธี "พอร์ต COM" หรือ "ระบบพิมพ์ของเครื่อง" แล้วเลือก XP-58 ในหน้าต่างพิมพ์':'Windows ໃຊ້ເຄື່ອງພິມນີ້ຢູ່ ໃຫ້ເລືອກວິທີ "ພອດ COM" ຫຼື "ລະບົບພິມຂອງເຄື່ອງ" ແລ້ວເລືອກ XP-58 ໃນໜ້າຕ່າງພິມ',
+'คอมพิวเตอร์: เสียบสาย USB แล้วเลือก "USB" หรือ "พอร์ต COM" กด "เลือกเครื่องพิมพ์ใหม่" ถ้าไม่มีรายการ ให้เลือก "ระบบพิมพ์ของเครื่อง" แล้วเลือก XP-58 ในหน้าต่างพิมพ์':'ຄອມພິວເຕີ: ສຽບສາຍ USB ແລ້ວເລືອກ "USB" ຫຼື "ພອດ COM" ກົດ "ເລືອກເຄື່ອງພິມໃໝ່" ຖ້າບໍ່ມີລາຍການ ໃຫ້ເລືອກ "ລະບົບພິມຂອງເຄື່ອງ" ແລ້ວເລືອກ XP-58 ໃນໜ້າຕ່າງພິມ',
 'ไม่เปิดแอป RawBT? ติดตั้งแอป RawBT จาก Play Store ก่อน':'ບໍ່ເປີດແອັບ RawBT? ຕິດຕັ້ງແອັບ RawBT ຈາກ Play Store ກ່ອນ','วิธีต่อ: จับคู่เครื่องพิมพ์ในตั้งค่าบลูทูธของ Android (รหัส 0000 หรือ 1234) แล้วเปิดแอป RawBT เลือกเครื่องพิมพ์บลูทูธและกระดาษ 58 มม.':'ວິທີຕໍ່: ຈັບຄູ່ເຄື່ອງພິມໃນຕັ້ງຄ່າບລູທູດຂອງ Android (ລະຫັດ 0000 ຫຼື 1234) ແລ້ວເປີດແອັບ RawBT ເລືອກເຄື່ອງພິມບລູທູດ ແລະ ເຈ້ຍ 58 ມມ.','บลูทูธ ผ่านแอป RawBT (แนะนำ)':'ບລູທູດ ຜ່ານແອັບ RawBT (ແນະນຳ)','ระบบพิมพ์ของเครื่อง (Wi-Fi / AirPrint)':'ລະບົບພິມຂອງເຄື່ອງ (Wi-Fi / AirPrint)',
 'เพิ่มหมวดหมู่':'ເພີ່ມໝວດໝູ່','หมวดใหม่':'ໝວດໃໝ່','ชื่อหมวดหมู่':'ຊື່ໝວດໝູ່','เลือกไอคอน':'ເລືອກໄອຄອນ','เพิ่ม':'ເພີ່ມ','ใส่ชื่อหมวด':'ໃສ່ຊື່ໝວດ','มีหมวดนี้แล้ว':'ມີໝວດນີ້ແລ້ວ',
 'ส่วนลด':'ສ່ວນຫຼຸດ','ไม่ลด':'ບໍ່ຫຼຸດ','ยอดก่อนลด':'ຍອດກ່ອນຫຼຸດ',
@@ -1399,7 +1403,8 @@ const when=t=>new Date(t).toLocaleString(lang==='th'?'th-TH':'en-GB');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEF={grocery:{shop:'ຮ້ານ ເອື້ອຍໝີ',cats:'ของแห้ง, ขนม, เครื่องดื่ม, แอลกอฮอล์, ของทำมือ'},phone:{shop:'ນ້ອຍ ໂມບາຍ',cats:'เคสและฟิล์ม, ที่ชาร์จและสาย, หูฟัง, อะไหล่, บริการ'}};
-const defaults=()=>({cur:'₭',paper:384,print:'rawbt',oversell:false,low:5,footer:'ขอบคุณที่อุดหนุน',...DEF[mode]});
+const defPrint=()=>/Android/i.test(navigator.userAgent)?'rawbt':/iPhone|iPad/i.test(navigator.userAgent)?'system':'usb';
+const defaults=()=>({cur:'₭',paper:384,print:defPrint(),oversell:false,low:5,footer:'ขอบคุณที่อุดหนุน',...DEF[mode]});
 let db, products=[], sales=[], jobs=[], cart=[], tab='sell', query='', cat='', jobFilter='open', cfg=defaults();
 const catList=()=>[...new Set([...cfg.cats.split(',').map(x=>x.trim()).filter(Boolean),'อื่นๆ'])];
 const catOf=p=>catList().includes(p.cat)?p.cat:'อื่นๆ';
@@ -1415,7 +1420,7 @@ const tx=(stores,fn)=>new Promise((ok,no)=>{const t=db.transaction(stores,'readw
 const all=s=>new Promise((ok,no)=>{const r=db.transaction(s).objectStore(s).getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const one=(s,k)=>new Promise(ok=>{const r=db.transaction(s).objectStore(s).get(k);r.onsuccess=()=>ok(r.result)});
 const put=(store,obj)=>tx([store],t=>t.objectStore(store).put(obj));
-async function load(){products=await all('products');sales=(await all('sales')).sort((a,b)=>b.id-a.id);jobs=(await all('jobs')).sort((a,b)=>b.id-a.id);cfg={...defaults(),...await one('meta','cfg')};if(['ร้านของฉัน','ร้านมือถือของฉัน'].includes(cfg.shop))cfg.shop=DEF[mode].shop;if(!cfg.pm)cfg.print='rawbt'}
+async function load(){products=await all('products');sales=(await all('sales')).sort((a,b)=>b.id-a.id);jobs=(await all('jobs')).sort((a,b)=>b.id-a.id);cfg={...defaults(),...await one('meta','cfg')};if(['ร้านของฉัน','ร้านมือถือของฉัน'].includes(cfg.shop))cfg.shop=DEF[mode].shop;if(cfg.pm!==2)cfg.print=defPrint()}
 
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600)}
 function modal(html){$('#box').innerHTML=html;$('#modal').style.display='flex'}
@@ -1632,8 +1637,41 @@ async function btPrint(c){if(btBusy)return toast(T('กำลังพิมพ�
  catch(e){btDev=btChar=null;toast(e.name==='NotFoundError'?T('ยังไม่ได้เลือกเครื่องพิมพ์'):/[\u0E00-\u0EFF]/.test(e.message)?e.message:T('พิมพ์ไม่สำเร็จ ตรวจว่าเครื่องพิมพ์เปิดอยู่แล้วลองใหม่'))}
  btBusy=false}
 function printSale(s){printCanvas(receipt(s))}
+// พิมพ์ตรงจากคอมพิวเตอร์ผ่านสาย USB (WebUSB) หรือพอร์ต COM / บลูทูธที่จับคู่ในเครื่อง (Web Serial) ใช้ได้บน Chrome/Edge
+let usbDev=null,usbEp=0,port=null,pBusy=false;
+async function usbConnect(force){
+ if(!navigator.usb)throw Error(T('เบราว์เซอร์นี้ต่อ USB โดยตรงไม่ได้ ใช้ Chrome หรือ Edge บนคอมพิวเตอร์'));
+ if(usbDev&&usbDev.opened&&!force)return;
+ if(usbDev){try{await usbDev.close()}catch(e){}if(force)usbDev=null}
+ if(!usbDev)usbDev=(force?[]:await navigator.usb.getDevices())[0]||await navigator.usb.requestDevice({filters:[{classCode:7},{classCode:255}]});
+ if(!usbDev.opened)await usbDev.open();
+ if(usbDev.configuration===null)await usbDev.selectConfiguration(1);
+ for(const i of usbDev.configuration.interfaces)for(const a of i.alternates){
+  const ep=a.endpoints.find(e=>e.direction==='out'&&e.type==='bulk');
+  if(ep&&(a.interfaceClass===7||a.interfaceClass===255)){await usbDev.claimInterface(i.interfaceNumber);if(a.alternateSetting)await usbDev.selectAlternateInterface(i.interfaceNumber,a.alternateSetting);usbEp=ep.endpointNumber;return}}
+ throw Error(T('ไม่พบช่องส่งข้อมูล USB ของเครื่องพิมพ์นี้'))}
+async function serialConnect(force){
+ if(!navigator.serial)throw Error(T('เบราว์เซอร์นี้ต่อพอร์ต COM ไม่ได้ ใช้ Chrome หรือ Edge บนคอมพิวเตอร์'));
+ if(port&&port.writable&&!force)return;
+ if(port){try{await port.close()}catch(e){}port=null}
+ if(!force)port=(await navigator.serial.getPorts())[0];
+ if(!port)port=await navigator.serial.requestPort();
+ try{await port.open({baudRate:115200})}catch(e){if(e.name!=='InvalidStateError')throw e}}
+async function directPrint(c,kind,force){if(pBusy)return toast(T(T('กำลังพิมพ์อยู่')));pBusy=true;
+ try{if(kind==='usb')await usbConnect(force);else await serialConnect(force);
+  if(c){const d=Uint8Array.from(escposBytes(c));
+   if(kind==='usb')for(let i=0;i<d.length;i+=4096)await usbDev.transferOut(usbEp,d.slice(i,i+4096));
+   else{const w=port.writable.getWriter();try{for(let i=0;i<d.length;i+=1024)await w.write(d.slice(i,i+1024))}finally{w.releaseLock()}}}
+  toast(T(c?T('ส่งไปเครื่องพิมพ์แล้ว'):'เชื่อมต่อเครื่องพิมพ์แล้ว'))}
+ catch(e){if(kind==='usb')usbDev=null;else port=null;
+  toast(e.name==='NotFoundError'?T(T('ยังไม่ได้เลือกเครื่องพิมพ์')):kind==='usb'&&(e.name==='SecurityError'||e.name==='NetworkError')?T('Windows ใช้เครื่องพิมพ์นี้อยู่ ให้เลือกวิธี "พอร์ต COM" หรือ "ระบบพิมพ์ของเครื่อง" แล้วเลือก XP-58 ในหน้าต่างพิมพ์'):/[\u0E00-\u0EFF]/.test(e.message)?e.message:T(T('พิมพ์ไม่สำเร็จ ตรวจว่าเครื่องพิมพ์เปิดอยู่แล้วลองใหม่')))}
+ pBusy=false}
+async function pickPrinter(kind){if(kind==='usb'||kind==='serial')return directPrint(null,kind,true);
+ if(kind==='ble'){btDev=btChar=null;try{await btConnect();toast(T('เชื่อมต่อเครื่องพิมพ์แล้ว'))}catch(e){toast(e.name==='NotFoundError'?T(T('ยังไม่ได้เลือกเครื่องพิมพ์')):T(T('พิมพ์ไม่สำเร็จ ตรวจว่าเครื่องพิมพ์เปิดอยู่แล้วลองใหม่')))}return}
+ toast(T('วิธีพิมพ์นี้ไม่ต้องเลือกเครื่อง'))}
 function printCanvas(c){
  if(cfg.print==='ble')return btPrint(c);
+ if(cfg.print==='usb'||cfg.print==='serial')return directPrint(c,cfg.print);
  if(cfg.print==='rawbt'){let left=false;const f=()=>{if(document.hidden)left=true};document.addEventListener('visibilitychange',f);
   setTimeout(()=>{document.removeEventListener('visibilitychange',f);if(!left)toast(T('ไม่เปิดแอป RawBT? ติดตั้งแอป RawBT จาก Play Store ก่อน'))},2500);
   location.href='rawbt:base64,'+escpos(c);return}
@@ -1674,14 +1712,15 @@ function download(name,text,type){const a=document.createElement('a');a.href=URL
 function settingsView(){const opt=(v,t,cur)=>`<option value="${v}" ${v==cur?'selected':''}>${T(t)}</option>`;
  $('#view').innerHTML=`<div class="card"><label>${T('ชื่อร้าน')}</label><input id="shop" value="${esc(T(cfg.shop))}"><label>${T('สกุลเงิน')}</label><select id="cur">${opt('₭','กีบ ₭',cfg.cur)}${opt('บาท','บาท',cfg.cur)}</select>
  <label>${T('ขนาดกระดาษ')}</label><select id="paper">${opt(384,'58 มม.',cfg.paper)}${opt(576,'80 มม.',cfg.paper)}</select>
- <label>${T('วิธีพิมพ์')}</label><select id="print">${opt('rawbt','บลูทูธ ผ่านแอป RawBT (แนะนำ)',cfg.print)}${opt('ble','บลูทูธโดยตรง (เครื่องพิมพ์ BLE)',cfg.print)}${opt('system','ระบบพิมพ์ของเครื่อง (Wi-Fi / AirPrint)',cfg.print)}</select>
- <p class="mute">${T('วิธีต่อ: จับคู่เครื่องพิมพ์ในตั้งค่าบลูทูธของ Android (รหัส 0000 หรือ 1234) แล้วเปิดแอป RawBT เลือกเครื่องพิมพ์บลูทูธและกระดาษ 58 มม.')}</p><label>${T('เตือนเมื่อสต๊อกเหลือไม่เกิน')}</label><input id="low" type="number" value="${cfg.low}"><label>${T('หมวดหมู่สินค้า (คั่นด้วยจุลภาค ,)')}</label><input id="cats" value="${esc(cfg.cats)}"><label>${T('ข้อความท้ายใบเสร็จ')}</label><input id="footer" value="${esc(T(cfg.footer))}">
+ <label>${T('วิธีพิมพ์')}</label><select id="print">${opt('rawbt','บลูทูธ ผ่านแอป RawBT (แนะนำ)',cfg.print)}${opt('usb','USB (คอมพิวเตอร์)',cfg.print)}${opt('serial','พอร์ต COM / บลูทูธบนคอมพิวเตอร์',cfg.print)}${opt('ble','บลูทูธโดยตรง (เครื่องพิมพ์ BLE)',cfg.print)}${opt('system','ระบบพิมพ์ของเครื่อง (Wi-Fi / AirPrint)',cfg.print)}</select>
+ <p class="mute">${T('วิธีต่อ: จับคู่เครื่องพิมพ์ในตั้งค่าบลูทูธของ Android (รหัส 0000 หรือ 1234) แล้วเปิดแอป RawBT เลือกเครื่องพิมพ์บลูทูธและกระดาษ 58 มม.')}</p><p class="mute">${T('คอมพิวเตอร์: เสียบสาย USB แล้วเลือก "USB" หรือ "พอร์ต COM" กด "เลือกเครื่องพิมพ์ใหม่" ถ้าไม่มีรายการ ให้เลือก "ระบบพิมพ์ของเครื่อง" แล้วเลือก XP-58 ในหน้าต่างพิมพ์')}</p><label>${T('เตือนเมื่อสต๊อกเหลือไม่เกิน')}</label><input id="low" type="number" value="${cfg.low}"><label>${T('หมวดหมู่สินค้า (คั่นด้วยจุลภาค ,)')}</label><input id="cats" value="${esc(cfg.cats)}"><label>${T('ข้อความท้ายใบเสร็จ')}</label><input id="footer" value="${esc(T(cfg.footer))}">
  <label class="row"><input type="checkbox" id="oversell" ${cfg.oversell?'checked':''}> ${T('อนุญาตให้ขายเกินสต๊อก')}</label><button class="pri wide" id="save">${T('บันทึก')}</button>
- <button id="test" class="wide">${T('ทดสอบพิมพ์')}</button></div>
+ <button id="pick" class="wide">${T('เลือกเครื่องพิมพ์ใหม่')}</button><button id="test" class="wide">${T('ทดสอบพิมพ์')}</button></div>
  <div class="card"><b>${T('สำรองข้อมูล')}</b><p class="mute">${T('ข้อมูลอยู่ในเครื่องนี้เท่านั้น ควรสำรองทุกวัน')}</p><button id="exp">${T('ดาวน์โหลดไฟล์สำรอง')}</button><label>${T('กู้คืนจากไฟล์สำรอง')}</label><input type="file" id="imp" accept=".json"></div>`;
  // ค่าเริ่มต้นที่ไม่ได้แก้จะเก็บเป็นคีย์เดิม เพื่อให้เปลี่ยนภาษาตามได้
  const keep=(v,old)=>v===T(old)?old:v;
- $('#save').onclick=async()=>{cat='';cfg={...cfg,pm:1,cats:$('#cats').value,shop:keep($('#shop').value.trim()||DEF[mode].shop,cfg.shop),cur:$('#cur').value,paper:Number($('#paper').value),print:$('#print').value,low:Number($('#low').value),footer:keep($('#footer').value,cfg.footer),oversell:$('#oversell').checked};await tx(['meta'],t=>t.objectStore('meta').put(cfg,'cfg'));await load();render();toast(T('บันทึกแล้ว'))};
+ $('#save').onclick=async()=>{cat='';cfg={...cfg,pm:2,cats:$('#cats').value,shop:keep($('#shop').value.trim()||DEF[mode].shop,cfg.shop),cur:$('#cur').value,paper:Number($('#paper').value),print:$('#print').value,low:Number($('#low').value),footer:keep($('#footer').value,cfg.footer),oversell:$('#oversell').checked};await tx(['meta'],t=>t.objectStore('meta').put(cfg,'cfg'));await load();render();toast(T('บันทึกแล้ว'))};
+ $('#pick').onclick=()=>pickPrinter($('#print').value);
  $('#test').onclick=()=>printSale({id:Date.now(),items:[{name:'ทดสอบ ภาษาไทย ທົດສອບ ພາສາລາວ',qty:1,price:1000}],total:1000,paid:1000,change:0});
  $('#exp').onclick=()=>download(`pos-backup-${mode}-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify({mode,products,sales,jobs,cfg}),'application/json');
  $('#imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.products)||!Array.isArray(d.sales))throw 0;
