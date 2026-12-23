@@ -13,6 +13,9 @@ body.phone{--brand:#1d5fd0;--brand2:#163f8c;--soft:#e6effc;--bg:#f2f4f8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font:16px/1.5 system-ui,"Noto Sans Thai","Noto Sans Lao",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 header{position:sticky;top:0;z-index:3;background:linear-gradient(120deg,var(--brand),var(--brand2));color:var(--on);padding:calc(10px + env(safe-area-inset-top)) 12px 10px 16px;display:flex;gap:8px;align-items:center}
+header b small{display:block;font-size:11px;font-weight:400;opacity:.8;letter-spacing:0}
+.rcpt{background:#e3e9e7;border-radius:14px;padding:14px;max-height:62vh;overflow:auto;text-align:center}.rcpt img{width:100%;background:#fff;box-shadow:0 2px 10px #0003}
+.plog{white-space:pre-wrap;word-break:break-all;font-size:12px;line-height:1.4;background:#f1f5f4;border-radius:10px;padding:8px;max-height:220px;overflow:auto;margin:0}
 header b{flex:1;min-width:0;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header button{min-height:40px;padding:4px 12px;border:1px solid #ffffff55;background:#ffffff1f;color:#fff;border-radius:20px;font-size:14px;white-space:nowrap}
 main{padding:12px;max-width:1100px;margin:auto}
@@ -98,7 +101,7 @@ nav button{flex:none;min-height:92px;font-size:16px}nav button i{font-size:30px}
 </style>
 </head>
 <body>
-<header><b id="title"></b><button id="modeBtn"></button><button id="langBtn"></button></header>
+<header><b><span id="title"></span><small id="ver"></small></b><button id="modeBtn"></button><button id="langBtn"></button></header>
 <main id="view"></main>
 <nav id="nav"></nav>
 <div id="modal"><div id="box"></div></div>
@@ -1368,12 +1371,18 @@ return{QR:M.index,L:M.QRErrorCorrectLevel}})();
 'use strict';
 /* ---------- ภาษา: ใช้ข้อความไทยเป็นคีย์ ---------- */
 const LO={
+'ไม่พบบาร์โค้ด {c}':'ບໍ່ພົບບາໂຄດ {c}',
+'นับสต๊อก':'ນັບສະຕັອກ','ยังไม่ได้นับ':'ຍັງບໍ່ໄດ້ນັບ','ตรงกัน':'ກົງກັນ','เกิน {n}':'ເກີນ {n}','ขาด {n}':'ຂາດ {n}','นับแล้ว {a} จาก {b} รายการ':'ນັບແລ້ວ {a} ຈາກ {b} ລາຍການ','รายการ':'ລາຍການ','ไม่ตรง':'ບໍ່ກົງ','ล้างผลนับ':'ລ້າງຜົນນັບ','ปรับสต๊อกให้ตรงกับที่นับ':'ປັບສະຕັອກໃຫ້ກົງກັບທີ່ນັບ','ล้างผลนับทั้งหมด?':'ລ້າງຜົນນັບທັງໝົດບໍ?','ปรับสต๊อก {n} รายการ ให้เท่ากับจำนวนที่นับได้?':'ປັບສະຕັອກ {n} ລາຍການ ໃຫ້ເທົ່າກັບຈຳນວນທີ່ນັບໄດ້ບໍ?','ปรับสต๊อกแล้ว':'ປັບສະຕັອກແລ້ວ','ระบบเหลือ {n}':'ລະບົບເຫຼືອ {n}','ขายแล้ว {n}':'ຂາຍແລ້ວ {n}','นับได้':'ນັບໄດ້',
+'ภาษาคำสั่งเครื่องพิมพ์':'ພາສາຄຳສັ່ງເຄື່ອງພິມ','ESC/POS (เครื่องพิมพ์ใบเสร็จ เช่น XP-58)':'ESC/POS (ເຄື່ອງພິມໃບບິນ ເຊັ່ນ XP-58)','TSPL (เครื่องพิมพ์ฉลาก เช่น XP-480B)':'TSPL (ເຄື່ອງພິມປ້າຍ ເຊັ່ນ XP-480B)','ชนิดกระดาษ':'ຊະນິດເຈ້ຍ','ต่อเนื่อง (ใบเสร็จ)':'ຕໍ່ເນື່ອງ (ໃບບິນ)','ฉลากมีช่อง (สติกเกอร์)':'ປ້າຍມີຊ່ອງ (ສະຕິກເກີ)','ปรับเทียบกระดาษ (ทดลอง)':'ປັບທຽບເຈ້ຍ (ທົດລອງ)','100 มม. (4 นิ้ว)':'100 ມມ. (4 ນິ້ວ)',
+'เปิดพอร์ตไม่ได้ ตรวจว่าเครื่องพิมพ์เปิดอยู่ จับคู่บลูทูธแล้ว และไม่ได้ต่ออยู่กับแอปอื่น':'ເປີດພອດບໍ່ໄດ້ ກວດວ່າເຄື່ອງພິມເປີດຢູ່ ຈັບຄູ່ບລູທູດແລ້ວ ແລະ ບໍ່ໄດ້ຕໍ່ຢູ່ກັບແອັບອື່ນ',
+'ตัวอย่างใบเสร็จ':'ຕົວຢ່າງໃບບິນ','เวอร์ชัน':'ເວີຊັນ','มีอะไรใหม่':'ມີຫຍັງໃໝ່','ตรวจสอบอัปเดต':'ກວດສອບອັບເດດ','บังคับโหลดใหม่':'ບັງຄັບໂຫຼດໃໝ່','เป็นเวอร์ชันล่าสุดแล้ว':'ເປັນເວີຊັນຫຼ້າສຸດແລ້ວ','มีเวอร์ชันใหม่':'ມີເວີຊັນໃໝ່','กด "บังคับโหลดใหม่"':'ກົດ "ບັງຄັບໂຫຼດໃໝ່"','ตรวจไม่ได้ (ต้องต่ออินเทอร์เน็ต และใช้แบบเว็บ)':'ກວດບໍ່ໄດ້ (ຕ້ອງຕໍ່ອິນເຕີເນັດ ແລະ ໃຊ້ແບບເວັບ)','ตรวจไม่ได้':'ກວດບໍ່ໄດ້',
+'ทดสอบเครื่องพิมพ์':'ທົດສອບເຄື່ອງພິມ','ก่อนทดสอบ ให้กด "บันทึก" ที่ตั้งค่าด้านบนก่อน':'ກ່ອນທົດສອບ ໃຫ້ກົດ "ບັນທຶກ" ທີ່ຕັ້ງຄ່າດ້ານເທິງກ່ອນ','เครื่องพิมพ์ที่เชื่อมอยู่':'ເຄື່ອງພິມທີ່ເຊື່ອມຢູ່','ยังไม่เชื่อมต่อ':'ຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່','บลูทูธโดยตรง':'ບລູທູດໂດຍກົງ','Serial (ถ้า Chrome รองรับ)':'Serial (ຖ້າ Chrome ຮອງຮັບ)','แอป RawBT':'ແອັບ RawBT','ข้อความ':'ຂໍ້ຄວາມ','ใบเสร็จ':'ໃບບິນ','บันทึกเหตุการณ์':'ບັນທຶກເຫດການ','คัดลอกบันทึก':'ຄັດລອກບັນທຶກ','คัดลอกแล้ว':'ຄັດລອກແລ້ວ',
 'รูปแบบส่งภาพ (ถ้าใบเสร็จว่างเปล่า ให้ลองอีกแบบ)':'ຮູບແບບສົ່ງຮູບ (ຖ້າໃບບິນຫວ່າງເປົ່າ ໃຫ້ລອງອີກແບບ)','มาตรฐาน (GS v 0)':'ມາດຕະຖານ (GS v 0)','เครื่องรุ่นเก่า (ESC *)':'ເຄື່ອງລຸ້ນເກົ່າ (ESC *)','ความเร็วบลูทูธ':'ຄວາມໄວບລູທູດ','ช้าแต่ชัวร์ (20 ไบต์)':'ຊ້າແຕ່ຊັວ (20 ໄບຕ໌)','ปานกลาง (100 ไบต์)':'ປານກາງ (100 ໄບຕ໌)','เร็ว (180 ไบต์)':'ໄວ (180 ໄບຕ໌)','ทดสอบข้อความ (ไม่ใช้ภาพ)':'ທົດສອບຂໍ້ຄວາມ (ບໍ່ໃຊ້ຮູບ)','วิธีพิมพ์นี้ทดสอบข้อความไม่ได้':'ວິທີພິມນີ້ທົດສອບຂໍ້ຄວາມບໍ່ໄດ້',
-'USB (คอมพิวเตอร์)':'USB (ຄອມພິວເຕີ)','พอร์ต COM / บลูทูธบนคอมพิวเตอร์':'ພອດ COM / ບລູທູດໃນຄອມພິວເຕີ','เลือกเครื่องพิมพ์ใหม่':'ເລືອກເຄື່ອງພິມໃໝ່','เชื่อมต่อเครื่องพิมพ์แล้ว':'ເຊື່ອມຕໍ່ເຄື່ອງພິມແລ້ວ','วิธีพิมพ์นี้ไม่ต้องเลือกเครื่อง':'ວິທີພິມນີ້ບໍ່ຕ້ອງເລືອກເຄື່ອງ',
-'Safari ต่อ USB โดยตรงไม่ได้ ให้เปิดไฟล์นี้ด้วย Google Chrome หรือ Edge':'ບຣາວເຊີນີ້ຕໍ່ USB ໂດຍກົງບໍ່ໄດ້ ໃຊ້ Chrome ຫຼື Edge ໃນຄອມພິວເຕີ','Safari ต่อพอร์ต COM ไม่ได้ ให้เปิดไฟล์นี้ด้วย Google Chrome หรือ Edge':'Safari ຕໍ່ພອດ COM ບໍ່ໄດ້ ໃຫ້ເປີດໄຟລ໌ນີ້ດ້ວຍ Google Chrome ຫຼື Edge','ไม่พบช่องส่งข้อมูล USB ของเครื่องพิมพ์นี้':'ບໍ່ພົບຊ່ອງສົ່ງຂໍ້ມູນ USB ຂອງເຄື່ອງພິມນີ້',
+'USB (คอมพิวเตอร์)':'USB (ຄອມພິວເຕີ)','บลูทูธ Serial / พอร์ต COM (แนะนำ)':'ບລູທູດ Serial / ພອດ COM (ແນະນຳ)','เลือกเครื่องพิมพ์ใหม่':'ເລືອກເຄື່ອງພິມໃໝ່','เชื่อมต่อเครื่องพิมพ์แล้ว':'ເຊື່ອມຕໍ່ເຄື່ອງພິມແລ້ວ','วิธีพิมพ์นี้ไม่ต้องเลือกเครื่อง':'ວິທີພິມນີ້ບໍ່ຕ້ອງເລືອກເຄື່ອງ',
+'เบราว์เซอร์นี้ไม่รองรับการต่อ USB โดยตรง (Safari/Firefox ใช้ไม่ได้) ให้เปิดด้วย Google Chrome หรือ Edge':'ບຣາວເຊີນີ້ບໍ່ຮອງຮັບການຕໍ່ USB ໂດຍກົງ (Safari/Firefox ໃຊ້ບໍ່ໄດ້) ໃຫ້ເປີດດ້ວຍ Google Chrome ຫຼື Edge','เบราว์เซอร์นี้ไม่รองรับพอร์ต Serial/COM (Safari/Firefox ใช้ไม่ได้) ให้เปิดด้วย Google Chrome':'ບຣາວເຊີນີ້ບໍ່ຮອງຮັບພອດ Serial/COM (Safari/Firefox ໃຊ້ບໍ່ໄດ້) ໃຫ້ເປີດດ້ວຍ Google Chrome','ไม่พบช่องส่งข้อมูล USB ของเครื่องพิมพ์นี้':'ບໍ່ພົບຊ່ອງສົ່ງຂໍ້ມູນ USB ຂອງເຄື່ອງພິມນີ້',
 'Windows ใช้เครื่องพิมพ์นี้อยู่ ให้เลือกวิธี "พอร์ต COM" หรือ "ระบบพิมพ์ของเครื่อง" แล้วเลือก XP-58 ในหน้าต่างพิมพ์':'Windows ໃຊ້ເຄື່ອງພິມນີ້ຢູ່ ໃຫ້ເລືອກວິທີ "ພອດ COM" ຫຼື "ລະບົບພິມຂອງເຄື່ອງ" ແລ້ວເລືອກ XP-58 ໃນໜ້າຕ່າງພິມ',
 'คอมพิวเตอร์: เสียบสาย USB แล้วเลือก "USB" หรือ "พอร์ต COM" กด "เลือกเครื่องพิมพ์ใหม่" ถ้าไม่มีรายการ ให้เลือก "ระบบพิมพ์ของเครื่อง" แล้วเลือก XP-58 ในหน้าต่างพิมพ์':'ຄອມພິວເຕີ: ສຽບສາຍ USB ແລ້ວເລືອກ "USB" ຫຼື "ພອດ COM" ກົດ "ເລືອກເຄື່ອງພິມໃໝ່" ຖ້າບໍ່ມີລາຍການ ໃຫ້ເລືອກ "ລະບົບພິມຂອງເຄື່ອງ" ແລ້ວເລືອກ XP-58 ໃນໜ້າຕ່າງພິມ',
-'ไม่เปิดแอป RawBT? ติดตั้งแอป RawBT จาก Play Store ก่อน':'ບໍ່ເປີດແອັບ RawBT? ຕິດຕັ້ງແອັບ RawBT ຈາກ Play Store ກ່ອນ','วิธีต่อ (Android): เปิดเครื่องพิมพ์ เลือกวิธีพิมพ์ "บลูทูธโดยตรง" กด "เลือกเครื่องพิมพ์ใหม่" แล้วเลือกเครื่องพิมพ์ (เช่น Printer001) ไม่ต้องจับคู่ในตั้งค่า Android ไม่ต้องใช้แอป RawBT และตั้งกระดาษ 58 มม.':'ວິທີຕໍ່ (Android): ເປີດເຄື່ອງພິມ ເລືອກວິທີພິມ "ບລູທູດໂດຍກົງ" ກົດ "ເລືອກເຄື່ອງພິມໃໝ່" ແລ້ວເລືອກເຄື່ອງພິມ (ເຊັ່ນ Printer001) ບໍ່ຕ້ອງຈັບຄູ່ໃນຕັ້ງຄ່າ Android ບໍ່ຕ້ອງໃຊ້ແອັບ RawBT ແລະ ຕັ້ງເຈ້ຍ 58 ມມ.','บลูทูธ ผ่านแอป RawBT (สำรอง)':'ບລູທູດ ຜ່ານແອັບ RawBT (ສຳຮອງ)','ระบบพิมพ์ของเครื่อง (Wi-Fi / AirPrint)':'ລະບົບພິມຂອງເຄື່ອງ (Wi-Fi / AirPrint)',
+'ไม่เปิดแอป RawBT? ติดตั้งแอป RawBT จาก Play Store ก่อน':'ບໍ່ເປີດແອັບ RawBT? ຕິດຕັ້ງແອັບ RawBT ຈາກ Play Store ກ່ອນ','วิธีต่อ (Android): เปิดเครื่องพิมพ์ จับคู่บลูทูธในตั้งค่า Android ก่อน (ครั้งแรก) เลือกวิธีพิมพ์ "บลูทูธ Serial" กด "เลือกเครื่องพิมพ์ใหม่" แล้วเลือกเครื่อง (เช่น XP-480B) ไม่ต้องใช้แอปอื่น':'ວິທີຕໍ່ (Android): ເປີດເຄື່ອງພິມ ຈັບຄູ່ບລູທູດໃນຕັ້ງຄ່າ Android ກ່ອນ (ຄັ້ງທຳອິດ) ເລືອກວິທີພິມ "ບລູທູດ Serial" ກົດ "ເລືອກເຄື່ອງພິມໃໝ່" ແລ້ວເລືອກເຄື່ອງ (ເຊັ່ນ XP-480B) ບໍ່ຕ້ອງໃຊ້ແອັບອື່ນ','บลูทูธ ผ่านแอป RawBT (สำรอง)':'ບລູທູດ ຜ່ານແອັບ RawBT (ສຳຮອງ)','ระบบพิมพ์ของเครื่อง (Wi-Fi / AirPrint)':'ລະບົບພິມຂອງເຄື່ອງ (Wi-Fi / AirPrint)',
 'เพิ่มหมวดหมู่':'ເພີ່ມໝວດໝູ່','หมวดใหม่':'ໝວດໃໝ່','ชื่อหมวดหมู่':'ຊື່ໝວດໝູ່','เลือกไอคอน':'ເລືອກໄອຄອນ','เพิ่ม':'ເພີ່ມ','ใส่ชื่อหมวด':'ໃສ່ຊື່ໝວດ','มีหมวดนี้แล้ว':'ມີໝວດນີ້ແລ້ວ',
 'ส่วนลด':'ສ່ວນຫຼຸດ','ไม่ลด':'ບໍ່ຫຼຸດ','ยอดก่อนลด':'ຍອດກ່ອນຫຼຸດ',
 'ร้านของฉัน':'ຮ້ານຂອງຂ້ອຍ','ร้านมือถือของฉัน':'ຮ້ານມືຖືຂອງຂ້ອຍ','ขอบคุณที่อุดหนุน':'ຂອບໃຈທີ່ອຸດໜູນ',
@@ -1391,7 +1400,7 @@ const LO={
 '+ เพิ่มสินค้า':'+ ເພີ່ມສິນຄ້າ','สินค้าใกล้หมด {n} รายการ':'ສິນຄ້າໃກ້ໝົດ {n} ລາຍການ','ยิงบาร์โค้ดหรือแตะสินค้าเพื่อรับของเข้า':'ສະແກນບາໂຄດ ຫຼື ແຕະສິນຄ້າເພື່ອຮັບເຂົ້າ','ไม่มีบาร์โค้ด':'ບໍ່ມີບາໂຄດ',
 '+ รับเครื่องซ่อม':'+ ຮັບເຄື່ອງສ້ອມ','ค้นหาชื่อ เบอร์โทร รุ่น หรือ IMEI':'ຄົ້ນຫາຊື່ ເບີໂທ ລຸ້ນ ຫຼື IMEI','ยังไม่มีงานซ่อม':'ຍັງບໍ່ມີງານສ້ອມ','ค้างอยู่':'ກຳລັງຄ້າງ','รอซ่อม':'ລໍຖ້າສ້ອມ','กำลังซ่อม':'ກຳລັງສ້ອມ','ซ่อมเสร็จ':'ສ້ອມແລ້ວ','ส่งมอบแล้ว':'ສົ່ງມອບແລ້ວ','ใบรับซ่อม':'ໃບຮັບສ້ອມ','ชื่อลูกค้า':'ຊື່ລູກຄ້າ','เบอร์โทร':'ເບີໂທ','ยี่ห้อ / รุ่นเครื่อง':'ຍີ່ຫໍ້ / ລຸ້ນເຄື່ອງ','IMEI / หมายเลขเครื่อง':'IMEI / ເລກເຄື່ອງ','อาการเสีย':'ອາການເສຍ','ค่าแรงซ่อม':'ຄ່າແຮງສ້ອມ','มัดจำ':'ເງິນມັດຈຳ','สถานะ':'ສະຖານະ','อะไหล่ที่ใช้':'ອາໄຫຼ່ທີ່ໃຊ້','+ เลือกอะไหล่':'+ ເລືອກອາໄຫຼ່','รวม':'ລວມ','ค้างชำระ':'ຍັງຄ້າງຈ່າຍ','พิมพ์ใบรับ':'ພິມໃບຮັບ','ส่งมอบและรับเงิน':'ສົ່ງມອບ ແລະ ຮັບເງິນ','ยกเลิกงาน':'ຍົກເລີກງານ','ยกเลิกงานซ่อมนี้? (ถ้ารับมัดจำไว้ ให้คืนลูกค้า)':'ຍົກເລີກງານສ້ອມນີ້ບໍ? (ຖ້າຮັບມັດຈຳໄວ້ ໃຫ້ຄືນລູກຄ້າ)','กรอกชื่อลูกค้าและรุ่นเครื่อง':'ໃສ່ຊື່ລູກຄ້າ ແລະ ລຸ້ນເຄື່ອງ','ใส่ค่าแรงหรืออะไหล่ก่อน':'ໃສ່ຄ່າແຮງ ຫຼື ອາໄຫຼ່ກ່ອນ','มัดจำมากกว่ายอดรวม':'ເງິນມັດຈຳຫຼາຍກວ່າຍອດລວມ','บันทึกแล้ว':'ບັນທຶກແລ້ວ','ลูกค้า':'ລູກຄ້າ','หักมัดจำ':'ຫັກເງິນມັດຈຳ',
 'ยอดขายวันนี้ ({n} บิล)':'ຍອດຂາຍມື້ນີ້ ({n} ບິນ)','กำไรขั้นต้น':'ກຳໄລຂັ້ນຕົ້ນ','งานซ่อมค้าง {n} งาน':'ງານສ້ອມຄ້າງ {n} ງານ','มัดจำที่ถืออยู่ (ยังไม่นับเป็นยอดขาย)':'ເງິນມັດຈຳທີ່ຖືໄວ້ (ຍັງບໍ່ນັບເປັນຍອດຂາຍ)','ยกเลิกแล้ว':'ຍົກເລີກແລ້ວ','พิมพ์ซ้ำ':'ພິມຄືນ','ยกเลิกบิล':'ຍົກເລີກບິນ','ยังไม่มีการขาย':'ຍັງບໍ່ມີການຂາຍ','ยกเลิกบิลนี้และคืนสินค้าเข้าสต๊อก?':'ຍົກເລີກບິນນີ້ ແລະ ຄືນສິນຄ້າເຂົ້າສະຕັອກບໍ?',
-'ชื่อร้าน':'ຊື່ຮ້ານ','สกุลเงิน':'ສະກຸນເງິນ','กีบ ₭':'ກີບ ₭','บาท':'ບາດ','ขนาดกระดาษ':'ຂະໜາດເຈ້ຍ','58 มม.':'58 ມມ.','80 มม.':'80 ມມ.','วิธีพิมพ์':'ວິທີພິມ','ระบบพิมพ์ของเครื่อง':'ລະບົບພິມຂອງເຄື່ອງ','บลูทูธโดยตรง (แนะนำ ไม่ต้องใช้แอปอื่น)':'ບລູທູດໂດຍກົງ (ແນະນຳ ບໍ່ຕ້ອງໃຊ້ແອັບອື່ນ)','แอป RawBT (เครื่องพิมพ์ความร้อน บลูทูธ/USB)':'ແອັບ RawBT (ເຄື່ອງພິມຄວາມຮ້ອນ ບລູທູດ/USB)','เตือนเมื่อสต๊อกเหลือไม่เกิน':'ເຕືອນເມື່ອສະຕັອກເຫຼືອບໍ່ເກີນ','หมวดหมู่สินค้า (คั่นด้วยจุลภาค ,)':'ໝວດໝູ່ສິນຄ້າ (ຄັ່ນດ້ວຍຈຸດ ,)','ข้อความท้ายใบเสร็จ':'ຂໍ້ຄວາມທ້າຍໃບບິນ','อนุญาตให้ขายเกินสต๊อก':'ອະນຸຍາດໃຫ້ຂາຍເກີນສະຕັອກ','ทดสอบพิมพ์':'ທົດສອບພິມ','สำรองข้อมูล':'ສຳຮອງຂໍ້ມູນ','ข้อมูลอยู่ในเครื่องนี้เท่านั้น ควรสำรองทุกวัน':'ຂໍ້ມູນຢູ່ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ ຄວນສຳຮອງທຸກມື້','ดาวน์โหลดไฟล์สำรอง':'ດາວໂຫຼດໄຟລ໌ສຳຮອງ','กู้คืนจากไฟล์สำรอง':'ກູ້ຄືນຈາກໄຟລ໌ສຳຮອງ','แทนที่ข้อมูลทั้งหมดด้วยไฟล์สำรองนี้?':'ແທນຂໍ້ມູນທັງໝົດດ້ວຍໄຟລ໌ສຳຮອງນີ້ບໍ?','กู้คืนแล้ว':'ກູ້ຄືນແລ້ວ','กู้คืนไม่สำเร็จ':'ກູ້ຄືນບໍ່ສຳເລັດ','ไฟล์สำรองไม่ถูกต้อง':'ໄຟລ໌ສຳຮອງບໍ່ຖືກຕ້ອງ','ไฟล์นี้เป็นของอีกโหมด ให้เปลี่ยนโหมดก่อน':'ໄຟລ໌ນີ້ເປັນຂອງອີກໂໝດ ໃຫ້ປ່ຽນໂໝດກ່ອນ','ทดสอบ':'ທົດສອບ',
+'ชื่อร้าน':'ຊື່ຮ້ານ','สกุลเงิน':'ສະກຸນເງິນ','กีบ ₭':'ກີບ ₭','บาท':'ບາດ','ขนาดกระดาษ':'ຂະໜາດເຈ້ຍ','58 มม.':'58 ມມ.','80 มม.':'80 ມມ.','วิธีพิมพ์':'ວິທີພິມ','ระบบพิมพ์ของเครื่อง':'ລະບົບພິມຂອງເຄື່ອງ','บลูทูธโดยตรง BLE (ทางเลือก)':'ບລູທູດໂດຍກົງ BLE (ທາງເລືອກ)','แอป RawBT (เครื่องพิมพ์ความร้อน บลูทูธ/USB)':'ແອັບ RawBT (ເຄື່ອງພິມຄວາມຮ້ອນ ບລູທູດ/USB)','เตือนเมื่อสต๊อกเหลือไม่เกิน':'ເຕືອນເມື່ອສະຕັອກເຫຼືອບໍ່ເກີນ','หมวดหมู่สินค้า (คั่นด้วยจุลภาค ,)':'ໝວດໝູ່ສິນຄ້າ (ຄັ່ນດ້ວຍຈຸດ ,)','ข้อความท้ายใบเสร็จ':'ຂໍ້ຄວາມທ້າຍໃບບິນ','อนุญาตให้ขายเกินสต๊อก':'ອະນຸຍາດໃຫ້ຂາຍເກີນສະຕັອກ','ทดสอบพิมพ์':'ທົດສອບພິມ','สำรองข้อมูล':'ສຳຮອງຂໍ້ມູນ','ข้อมูลอยู่ในเครื่องนี้เท่านั้น ควรสำรองทุกวัน':'ຂໍ້ມູນຢູ່ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ ຄວນສຳຮອງທຸກມື້','ดาวน์โหลดไฟล์สำรอง':'ດາວໂຫຼດໄຟລ໌ສຳຮອງ','กู้คืนจากไฟล์สำรอง':'ກູ້ຄືນຈາກໄຟລ໌ສຳຮອງ','แทนที่ข้อมูลทั้งหมดด้วยไฟล์สำรองนี้?':'ແທນຂໍ້ມູນທັງໝົດດ້ວຍໄຟລ໌ສຳຮອງນີ້ບໍ?','กู้คืนแล้ว':'ກູ້ຄືນແລ້ວ','กู้คืนไม่สำเร็จ':'ກູ້ຄືນບໍ່ສຳເລັດ','ไฟล์สำรองไม่ถูกต้อง':'ໄຟລ໌ສຳຮອງບໍ່ຖືກຕ້ອງ','ไฟล์นี้เป็นของอีกโหมด ให้เปลี่ยนโหมดก่อน':'ໄຟລ໌ນີ້ເປັນຂອງອີກໂໝດ ໃຫ້ປ່ຽນໂໝດກ່ອນ','ทดสอบ':'ທົດສອບ',
 'เปิดกล้องจากไฟล์นี้ไม่ได้ ให้ใช้แบบเว็บ (https)':'ເປີດກ້ອງຈາກໄຟລ໌ນີ້ບໍ່ໄດ້ ໃຫ້ໃຊ້ແບບເວັບ (https)','ปิดกล้อง':'ປິດກ້ອງ','เปิดกล้องไม่ได้ กรุณาอนุญาตการใช้กล้อง':'ເປີດກ້ອງບໍ່ໄດ້ ກະລຸນາອະນຸຍາດການໃຊ້ກ້ອງ','ต้องต่ออินเทอร์เน็ตครั้งแรก เพื่อโหลดตัวอ่านบาร์โค้ด':'ຕ້ອງຕໍ່ອິນເຕີເນັດຄັ້ງທຳອິດ ເພື່ອໂຫຼດຕົວອ່ານບາໂຄດ',
 'เบราว์เซอร์นี้ต่อบลูทูธโดยตรงไม่ได้ ให้เลือกวิธีพิมพ์อื่น':'ບຣາວເຊີນີ້ຕໍ່ບລູທູດໂດຍກົງບໍ່ໄດ້ ໃຫ້ເລືອກວິທີພິມອື່ນ','ไม่พบช่องส่งข้อมูลของเครื่องพิมพ์นี้':'ບໍ່ພົບຊ່ອງສົ່ງຂໍ້ມູນຂອງເຄື່ອງພິມນີ້','กำลังพิมพ์อยู่':'ກຳລັງພິມຢູ່','ส่งไปเครื่องพิมพ์แล้ว':'ສົ່ງໄປເຄື່ອງພິມແລ້ວ','ยังไม่ได้เลือกเครื่องพิมพ์':'ຍັງບໍ່ໄດ້ເລືອກເຄື່ອງພິມ','พิมพ์ไม่สำเร็จ ตรวจว่าเครื่องพิมพ์เปิดอยู่แล้วลองใหม่':'ພິມບໍ່ສຳເລັດ ກວດວ່າເຄື່ອງພິມເປີດຢູ່ແລ້ວລອງໃໝ່',
 'พิมพ์สติกเกอร์':'ພິມສະຕິກເກີ','ชนิดรหัส':'ຊະນິດລະຫັດ','บาร์โค้ดเส้น (เครื่องยิงเลเซอร์อ่านได้)':'ບາໂຄດເສັ້ນ (ເຄື່ອງຍິງເລເຊີອ່ານໄດ້)','QR (ต้องใช้กล้องหรือเครื่องยิง 2D)':'QR (ຕ້ອງໃຊ້ກ້ອງ ຫຼື ເຄື່ອງຍິງ 2D)','จำนวนดวง':'ຈຳນວນດວງ','บันทึกรูป':'ບັນທຶກຮູບ','พิมพ์':'ພິມ','รหัสยาวเกินไปสำหรับกระดาษนี้ ให้เลือก QR หรือใช้รหัสสั้นลง':'ລະຫັດຍາວເກີນໄປສຳລັບເຈ້ຍນີ້ ໃຫ້ເລືອກ QR ຫຼື ໃຊ້ລະຫັດສັ້ນລົງ',
@@ -1401,11 +1410,13 @@ const setPref=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let lang=pref('pos-lang','th'),mode=pref('pos-mode','grocery');
 const T=(s,v={})=>(lang==='lo'&&LO[s]||s).replace(/\{(\w+)\}/g,(m,k)=>v[k]??m);
 const when=t=>new Date(t).toLocaleString(lang==='th'?'th-TH':'en-GB');
+const APP_VERSION='1.5.0',APP_BUILD='23 ธ.ค. 2026 · build 18';
+const CHANGES=['เพิ่มหน้า นับสต๊อก: ใส่จำนวนที่นับได้ ระบบบอก ตรงกัน/เกิน/ขาด พร้อมจำนวน และปรับสต๊อกให้ตรงได้','ใช้บลูทูธแบบ Serial เป็นค่าเริ่มต้นบน Android','รองรับเครื่องพิมพ์ฉลาก (TSPL) เช่น XP-480B และกระดาษ 100 มม.','เลือกชนิดกระดาษ ต่อเนื่อง / ฉลากมีช่อง และปุ่มปรับเทียบกระดาษ','ใบเสร็จมีหน้าตัวอย่างก่อนพิมพ์ ชุดทดสอบเครื่องพิมพ์ และบันทึกเหตุการณ์'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEF={grocery:{shop:'ຮ້ານ ເອື້ອຍໝີ',cats:'ของแห้ง, ขนม, เครื่องดื่ม, แอลกอฮอล์, ของทำมือ'},phone:{shop:'ນ້ອຍ ໂມບາຍ',cats:'เคสและฟิล์ม, ที่ชาร์จและสาย, หูฟัง, อะไหล่, บริการ'}};
-const defPrint=()=>/Android/i.test(navigator.userAgent)?'ble':/iPhone|iPad/i.test(navigator.userAgent)?'system':'usb';
-const defaults=()=>({rmode:'v0',chunk:20,cur:'₭',paper:384,print:defPrint(),oversell:false,low:5,footer:'ขอบคุณที่อุดหนุน',...DEF[mode]});
+const defPrint=()=>/Android/i.test(navigator.userAgent)?'serial':/iPhone|iPad/i.test(navigator.userAgent)?'system':'usb';
+const defaults=()=>({pl:'escpos',gap:false,rmode:'v0',chunk:20,cur:'₭',paper:384,print:defPrint(),oversell:false,low:5,footer:'ขอบคุณที่อุดหนุน',...DEF[mode]});
 let db, products=[], sales=[], jobs=[], cart=[], tab='sell', query='', cat='', jobFilter='open', cfg=defaults();
 const catList=()=>[...new Set([...cfg.cats.split(',').map(x=>x.trim()).filter(Boolean),'อื่นๆ'])];
 const catOf=p=>catList().includes(p.cat)?p.cat:'อื่นๆ';
@@ -1421,7 +1432,7 @@ const tx=(stores,fn)=>new Promise((ok,no)=>{const t=db.transaction(stores,'readw
 const all=s=>new Promise((ok,no)=>{const r=db.transaction(s).objectStore(s).getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const one=(s,k)=>new Promise(ok=>{const r=db.transaction(s).objectStore(s).get(k);r.onsuccess=()=>ok(r.result)});
 const put=(store,obj)=>tx([store],t=>t.objectStore(store).put(obj));
-async function load(){products=await all('products');sales=(await all('sales')).sort((a,b)=>b.id-a.id);jobs=(await all('jobs')).sort((a,b)=>b.id-a.id);cfg={...defaults(),...await one('meta','cfg')};if(['ร้านของฉัน','ร้านมือถือของฉัน'].includes(cfg.shop))cfg.shop=DEF[mode].shop;if(cfg.pm!==4){cfg.print=defPrint();cfg.paper=384}}
+async function load(){products=await all('products');sales=(await all('sales')).sort((a,b)=>b.id-a.id);jobs=(await all('jobs')).sort((a,b)=>b.id-a.id);cfg={...defaults(),...await one('meta','cfg')};if(['ร้านของฉัน','ร้านมือถือของฉัน'].includes(cfg.shop))cfg.shop=DEF[mode].shop;if(cfg.pm!==5)cfg.print=defPrint()}
 
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600)}
 function modal(html){$('#box').innerHTML=html;$('#modal').style.display='flex'}
@@ -1439,6 +1450,7 @@ function fixCode(s){s=s.trim();if(!/[฀-໿]/.test(s))return s;const m={'ๅ':'
 const byCode=c=>products.find(p=>p.code===c);
 function onScan(code){code=fixCode(code);if(!code)return;const p=byCode(code);
  if(tab==='sell'){p?addCart(p.id):ask(T('ไม่พบบาร์โค้ด {c} ต้องการเพิ่มเป็นสินค้าใหม่?',{c:code}),()=>editProduct(null,code))}
+ else if(tab==='count')p?focusCount(p.id):toast(T('ไม่พบบาร์โค้ด {c}',{c:code}))
  else p?(tab==='stock'?receive(p.id):editProduct(p.id)):editProduct(null,code)}
 let buf='',last=0;
 document.addEventListener('keydown',e=>{
@@ -1559,6 +1571,33 @@ function listView(isStock){
   $('#list').innerHTML=a.map(p=>`<div class="card row item" style="--c:${colorOf(catOf(p))}" data-${isStock?'recv':'edit'}="${p.id}"><div class="grow">${esc(p.name)}<div class="mute">${esc(T(catOf(p)))} · ${esc(p.code)||T('ไม่มีบาร์โค้ด')} · ${money(p.price)}</div></div>${badge(p)}</div>`).join('')||`<p class="mute">${T('ยังไม่มีสินค้า')}</p>`});
  if(!isStock)$('#add').onclick=()=>editProduct()}
 
+/* ---------- นับสต๊อก: เทียบจำนวนที่นับได้กับยอดคงเหลือในระบบ (สต๊อกเดิม − ขาย) ---------- */
+let counts={},cfilter='all';
+const hasCnt=p=>counts[p.id]!==undefined&&counts[p.id]!=='';
+function cstat(p){if(!hasCnt(p))return{k:'none',d:0,h:`<span class="mute">${T('ยังไม่ได้นับ')}</span>`};const d=round(Number(counts[p.id])-p.stock);
+ return d===0?{k:'ok',d,h:`<b style="color:#059669">✅ ${T('ตรงกัน')}</b>`}:d>0?{k:'over',d,h:`<b style="color:#d97706">⚠️ ${T('เกิน {n}',{n:d})}</b>`}:{k:'short',d,h:`<b style="color:#dc2626">❌ ${T('ขาด {n}',{n:-d})}</b>`}}
+function csum(){const a=products.filter(p=>!p.service).map(p=>({p,s:cstat(p)})),n=k=>a.filter(x=>x.s.k===k).length,q=k=>round(a.filter(x=>x.s.k===k).reduce((t,x)=>t+Math.abs(x.s.d),0)),done=a.length-n('none');
+ $('#csum').innerHTML=`<b>📋 ${T('นับแล้ว {a} จาก {b} รายการ',{a:done,b:a.length})}</b><div class="row" style="margin-top:8px;flex-wrap:wrap"><span class="badge" style="background:#d1fae5;color:#065f46">✅ ${T('ตรงกัน')} ${n('ok')}</span><span class="badge" style="background:#fee2e2;color:#991b1b">❌ ${T('ขาด {n}',{n:q('short')})} (${n('short')} ${T('รายการ')})</span><span class="badge" style="background:#fef3c7;color:#92400e">⚠️ ${T('เกิน {n}',{n:q('over')})} (${n('over')} ${T('รายการ')})</span></div>`;
+ $('#capply').disabled=!(n('over')+n('short'))}
+function countView(){
+ $('#view').innerHTML=`<div class="card" id="csum"></div><div class="row" style="margin-bottom:10px">${[['all','ทั้งหมด'],['todo','ยังไม่ได้นับ'],['diff','ไม่ตรง']].map(([k,t])=>`<button class="grow ${k===cfilter?'pri':''}" data-cf="${k}">${T(t)}</button>`).join('')}</div>`+searchBar()+`<div id="list" class="list"></div><div class="row" style="margin-top:12px"><button class="bad" id="cclear">${T('ล้างผลนับ')}</button><button class="pri grow" id="capply">${T('ปรับสต๊อกให้ตรงกับที่นับ')}</button></div>`;
+ document.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{cfilter=b.dataset.cf;render()});
+ $('#cclear').onclick=()=>ask(T('ล้างผลนับทั้งหมด?'),()=>{counts={};render()});
+ $('#capply').onclick=()=>{const a=products.filter(p=>['over','short'].includes(cstat(p).k));if(!a.length)return;
+  ask(T('ปรับสต๊อก {n} รายการ ให้เท่ากับจำนวนที่นับได้?',{n:a.length}),async()=>{for(const p of a){p.stock=round(Number(counts[p.id]));await put('products',p)}counts={};await load();render();toast(T('ปรับสต๊อกแล้ว'))})};
+ bindSearch(()=>{const sold={};for(const s of sales)if(!s.void)for(const l of s.items)if(l.id!=null)sold[l.id]=round((sold[l.id]||0)+l.qty);
+  const a=filtered().filter(p=>!p.service&&(cfilter==='all'||(cfilter==='todo'?!hasCnt(p):['over','short'].includes(cstat(p).k))));
+  $('#list').innerHTML=a.map(p=>`<div class="card row item" style="--c:${colorOf(catOf(p))}"><div class="grow">${esc(p.name)}<div class="mute">${T('ระบบเหลือ {n}',{n:p.stock})} · ${T('ขายแล้ว {n}',{n:sold[p.id]||0})}</div><div class="cst">${cstat(p).h}</div></div><input type="number" inputmode="decimal" data-cnt="${p.id}" value="${esc(counts[p.id]??'')}" placeholder="${T('นับได้')}" style="width:96px;text-align:center;font-weight:700"></div>`).join('')||`<p class="mute">${T('ยังไม่มีสินค้า')}</p>`;
+  csum()});
+ const L=$('#list');
+ const commit=i=>{clearTimeout(i._h);if(/^\d{6,}$/.test(i.value))return;const p=products.find(x=>x.id==i.dataset.cnt);if(counts[p.id]===i.value)return;counts[p.id]=i.value;i.closest('.item').querySelector('.cst').innerHTML=cstat(p).h;csum()};
+ L.oninput=e=>{const i=e.target.closest('[data-cnt]');if(!i)return;clearTimeout(i._h);i._h=setTimeout(()=>commit(i),250)};
+ L.addEventListener('focusout',e=>{const i=e.target.closest('[data-cnt]');if(i)commit(i)});
+ L.onkeydown=e=>{const i=e.target.closest('[data-cnt]');if(!i||e.key!=='Enter')return;e.preventDefault();
+  if(/^\d{6,}$/.test(i.value)){const c=i.value;i.value=counts[i.dataset.cnt]??'';return onScan(c)}
+  commit(i);const all=[...L.querySelectorAll('[data-cnt]')],n=all[all.indexOf(i)+1];(n||i).focus();n?.select()}}
+function focusCount(id){const i=document.querySelector(`[data-cnt="${id}"]`);if(!i){cfilter='all';query='';cat='';render();return setTimeout(()=>focusCount(id),50)}i.focus();i.select();i.scrollIntoView({block:'center'})}
+
 /* ---------- งานซ่อม (โหมดร้านมือถือ) ---------- */
 const STATUS={wait:'รอซ่อม',fix:'กำลังซ่อม',done:'ซ่อมเสร็จ',closed:'ส่งมอบแล้ว',cancel:'ยกเลิกแล้ว'};
 const openJobs=()=>jobs.filter(j=>!['closed','cancel'].includes(j.status));
@@ -1587,7 +1626,7 @@ function editJob(id){const old=jobs.find(x=>x.id===id),j=old?{...old,parts:old.p
   if(!cfg.oversell&&(l?l.qty:0)+1>p.stock)return toast(T('{name} เหลือในสต๊อก {n}',{name:p.name,n:p.stock}));
   l?l.qty++:j.parts.push({id:p.id,name:p.name,price:p.price,cost:p.cost,qty:1});drawParts()};
  const save=async()=>{if(locked)return true;read();if(!j.customer||!j.device){toast(T('กรอกชื่อลูกค้าและรุ่นเครื่อง'));return false}await put('jobs',j);await load();return true};
- $('#slip').onclick=async()=>{if(await save()){printCanvas(slip(j));close();render()}};
+ $('#slip').onclick=async()=>{if(await save()){close();render();previewPrint(slip(j))}};
  if(locked)return;
  $('#ok').onclick=async()=>{if(await save()){close();render();toast(T('บันทึกแล้ว'))}};
  if(old)$('#cancel').onclick=()=>ask(T('ยกเลิกงานซ่อมนี้? (ถ้ารับมัดจำไว้ ให้คืนลูกค้า)'),async()=>{await put('jobs',{...old,status:'cancel'});await load();render()});
@@ -1624,32 +1663,47 @@ function escposBytes(c){const W=c.width,w=W/8,h=c.height,d=c.getContext('2d').ge
  else for(let top=0;top<h;top+=128){const rows=Math.min(128,h-top);out.push(29,118,48,0,w&255,w>>8,rows&255,rows>>8);
   for(let y=top;y<top+rows;y++)for(let x=0;x<w;x++){let b=0;for(let k=0;k<8;k++)if(dark(x*8+k,y))b|=128>>k;out.push(b)}}
  out.push(10,10,10);return out}
-const toBytes=c=>Array.isArray(c)?c:escposBytes(c);
-const testBytes=()=>[27,64,...[...'XP-58 TEST OK\n0123456789 ABCDEFGHIJ\n----------------\n'].map(x=>x.charCodeAt(0)),27,100,4];
+const toBytes=c=>Array.isArray(c)?c:cfg.pl==='tspl'?tsplBytes(c):escposBytes(c);
+const enc=s=>[...s].map(x=>x.charCodeAt(0));
+const gapCmd=()=>'GAP '+(cfg.gap?'3 mm,0 mm':'0 mm,0 mm')+'\r\n';
+// เครื่องพิมพ์ฉลาก (TSPL): ส่งรูปเป็น BITMAP บิต 1 = ไม่พิมพ์ บิต 0 = พิมพ์
+function tsplBytes(c){const W=c.width,w=W/8,h=c.height,d=c.getContext('2d').getImageData(0,0,W,h).data;
+ const out=enc('SIZE '+W/8+' mm,'+Math.ceil(h/8)+' mm\r\n'+gapCmd()+'DIRECTION 0\r\nCLS\r\nBITMAP 0,0,'+w+','+h+',0,');
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){let b=255;for(let k=0;k<8;k++)if(d[(y*W+x*8+k)*4]<160)b&=~(128>>k);out.push(b)}
+ out.push(...enc('\r\nPRINT 1,1\r\n'));return out}
+const testBytes=()=>cfg.pl==='tspl'?enc('SIZE 60 mm,30 mm\r\n'+gapCmd()+'CLS\r\nTEXT 20,20,"3",0,1,1,"TSPL TEST OK"\r\nTEXT 20,70,"3",0,1,1,"0123456789"\r\nPRINT 1,1\r\n'):[27,64,...enc('XP TEST OK\n0123456789 ABCDEFGHIJ\n----------------\n'),27,100,4];
+const calibBytes=()=>enc('SIZE 60 mm,30 mm\r\n'+gapCmd()+'AUTODETECT\r\n');
 const escpos=c=>btoa(toBytes(c).reduce((s,b)=>s+String.fromCharCode(b),''));
 // พิมพ์ผ่าน Web Bluetooth ใช้ได้กับเครื่องพิมพ์แบบ BLE บน Chrome (https)
-const BLE=['000018f0-0000-1000-8000-00805f9b34fb','0000ff00-0000-1000-8000-00805f9b34fb','0000ffe0-0000-1000-8000-00805f9b34fb','49535343-fe7d-4ae5-8fa9-9fafd205e455','e7810a71-73ae-499d-8c15-faa9aef0c3f2','0000ae00-0000-1000-8000-00805f9b34fb','0000fff0-0000-1000-8000-00805f9b34fb','0000fee7-0000-1000-8000-00805f9b34fb','0000ffb0-0000-1000-8000-00805f9b34fb'];
+const plog=[];
+const dbg=m=>{plog.push(new Date().toLocaleTimeString('en-GB')+' '+m);if(plog.length>60)plog.shift();const el=document.getElementById('plog');if(el)el.textContent=plog.slice(-14).join('\n')};
+const BLE=['6e400001-b5a3-f393-e0a9-e50e24dcca9e','0000fe00-0000-1000-8000-00805f9b34fb','0000ffe5-0000-1000-8000-00805f9b34fb','000018f0-0000-1000-8000-00805f9b34fb','0000ff00-0000-1000-8000-00805f9b34fb','0000ffe0-0000-1000-8000-00805f9b34fb','49535343-fe7d-4ae5-8fa9-9fafd205e455','e7810a71-73ae-499d-8c15-faa9aef0c3f2','0000ae00-0000-1000-8000-00805f9b34fb','0000fff0-0000-1000-8000-00805f9b34fb','0000fee7-0000-1000-8000-00805f9b34fb','0000ffb0-0000-1000-8000-00805f9b34fb'];
 let btDev=null,btChar=null,btBusy=false;
 async function btConnect(){if(!navigator.bluetooth)throw Error(T('เบราว์เซอร์นี้ต่อบลูทูธโดยตรงไม่ได้ ให้เลือกวิธีพิมพ์อื่น'));
  if(btChar&&btDev.gatt.connected)return;
  btChar=null;if(!btDev)btDev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:BLE});
  const server=await btDev.gatt.connect();
  const svcs=await server.getPrimaryServices();svcs.sort((a,b)=>(BLE.indexOf(a.uuid)+1||99)-(BLE.indexOf(b.uuid)+1||99));
- for(const svc of svcs){if(/^0000180[01]-/.test(svc.uuid))continue;const cs=await svc.getCharacteristics(),c=cs.find(c=>c.properties.write)||cs.find(c=>c.properties.writeWithoutResponse);if(c){btChar=c;return}}
+ const sh=x=>String(x.uuid).slice(4,8),pr=c=>['write','writeWithoutResponse','notify'].filter(k=>c.properties[k]).join('/');
+ dbg('BT '+(btDev.name||'?')+' services: '+(svcs.map(sh).join(',')||'none'));
+ for(const svc of svcs){if(/^0000180[01]-/.test(svc.uuid))continue;const cs=await svc.getCharacteristics();dbg('svc '+sh(svc)+': '+cs.map(c=>sh(c)+'['+pr(c)+']').join(' '));const c=cs.find(c=>c.properties.write)||cs.find(c=>c.properties.writeWithoutResponse);if(c){btChar=c;dbg('use '+sh(svc)+'/'+sh(c));return}}
  throw Error(T('ไม่พบช่องส่งข้อมูลของเครื่องพิมพ์นี้'))}
 async function btPrint(c){if(btBusy)return toast(T('กำลังพิมพ์อยู่'));btBusy=true;
- try{await btConnect();const d=Uint8Array.from(toBytes(c));
+ try{await btConnect();const d=Uint8Array.from(toBytes(c)),t0=Date.now();
   // ก้อนละ 20 ไบต์ปลอดภัยที่สุดกับเครื่องพิมพ์ BLE ส่วนใหญ่ (ใหญ่กว่านี้อาจถูกตัดทิ้งจนใบเสร็จว่าง)
   const n=cfg.chunk||20,nr=btChar.properties.writeWithoutResponse;
   for(let i=0;i<d.length;i+=n){const part=d.slice(i,i+n);if(nr){await btChar.writeValueWithoutResponse(part);await new Promise(r=>setTimeout(r,n>20?15:6))}else await btChar.writeValueWithResponse(part)}
-  toast(T('ส่งไปเครื่องพิมพ์แล้ว'))}
- catch(e){btDev=btChar=null;toast(e.name==='NotFoundError'?T('ยังไม่ได้เลือกเครื่องพิมพ์'):/[\u0E00-\u0EFF]/.test(e.message)?e.message:T('พิมพ์ไม่สำเร็จ ตรวจว่าเครื่องพิมพ์เปิดอยู่แล้วลองใหม่'))}
+  dbg('sent '+d.length+'B chunk '+n+' in '+((Date.now()-t0)/1000).toFixed(1)+'s');toast(T('ส่งไปเครื่องพิมพ์แล้ว'))}
+ catch(e){dbg('ERR '+e.name+': '+e.message);btDev=btChar=null;toast(e.name==='NotFoundError'?T('ยังไม่ได้เลือกเครื่องพิมพ์'):/[\u0E00-\u0EFF]/.test(e.message)?e.message:T('พิมพ์ไม่สำเร็จ ตรวจว่าเครื่องพิมพ์เปิดอยู่แล้วลองใหม่'))}
  btBusy=false}
-function printSale(s){printCanvas(receipt(s))}
+function printSale(s){previewPrint(receipt(s))}
+// หน้าตัวอย่างใบเสร็จก่อนพิมพ์ ขนาดตามหน้ากระดาษที่ตั้งไว้ (58 / 80 มม.)
+function previewPrint(c){modal(`<h3>🧾 ${T('ตัวอย่างใบเสร็จ')}</h3><div class="rcpt"><img alt="" src="${c.toDataURL()}" style="max-width:${c.width}px"></div><div class="row" style="margin-top:12px"><button class="grow" id="no">${T('ปิด')}</button><button class="grow pri" id="go">🖨️ ${T('พิมพ์')}</button></div>`);
+ $('#no').onclick=close;$('#go').onclick=()=>{close();printCanvas(c)}}
 // พิมพ์ตรงจากคอมพิวเตอร์ผ่านสาย USB (WebUSB) หรือพอร์ต COM / บลูทูธที่จับคู่ในเครื่อง (Web Serial) ใช้ได้บน Chrome/Edge
 let usbDev=null,usbEp=0,port=null,pBusy=false;
 async function usbConnect(force){
- if(!navigator.usb)throw Error(T('Safari ต่อ USB โดยตรงไม่ได้ ให้เปิดไฟล์นี้ด้วย Google Chrome หรือ Edge'));
+ if(!navigator.usb)throw Error(T('เบราว์เซอร์นี้ไม่รองรับการต่อ USB โดยตรง (Safari/Firefox ใช้ไม่ได้) ให้เปิดด้วย Google Chrome หรือ Edge'));
  if(usbDev&&usbDev.opened&&!force)return;
  if(usbDev){try{await usbDev.close()}catch(e){}if(force)usbDev=null}
  if(!usbDev)usbDev=(force?[]:await navigator.usb.getDevices())[0]||await navigator.usb.requestDevice({filters:[{classCode:7},{classCode:255}]});
@@ -1660,34 +1714,35 @@ async function usbConnect(force){
   if(ep&&(a.interfaceClass===7||a.interfaceClass===255)){await usbDev.claimInterface(i.interfaceNumber);if(a.alternateSetting)await usbDev.selectAlternateInterface(i.interfaceNumber,a.alternateSetting);usbEp=ep.endpointNumber;return}}
  throw Error(T('ไม่พบช่องส่งข้อมูล USB ของเครื่องพิมพ์นี้'))}
 async function serialConnect(force){
- if(!navigator.serial)throw Error(T('Safari ต่อพอร์ต COM ไม่ได้ ให้เปิดไฟล์นี้ด้วย Google Chrome หรือ Edge'));
+ if(!navigator.serial)throw Error(T('เบราว์เซอร์นี้ไม่รองรับพอร์ต Serial/COM (Safari/Firefox ใช้ไม่ได้) ให้เปิดด้วย Google Chrome'));
  if(port&&port.writable&&!force)return;
  if(port){try{await port.close()}catch(e){}port=null}
  if(!force)port=(await navigator.serial.getPorts())[0];
  if(!port)port=await navigator.serial.requestPort();
- try{await port.open({baudRate:115200})}catch(e){if(e.name!=='InvalidStateError')throw e}}
+ try{await port.open({baudRate:115200})}catch(e){if(e.name!=='InvalidStateError')throw e}
+ dbg('Serial '+JSON.stringify(port.getInfo?port.getInfo():{}))}
 async function directPrint(c,kind,force){if(pBusy)return toast(T(T('กำลังพิมพ์อยู่')));pBusy=true;
  try{if(kind==='usb')await usbConnect(force);else await serialConnect(force);
   if(c){const d=Uint8Array.from(toBytes(c));
    if(kind==='usb')for(let i=0;i<d.length;i+=4096)await usbDev.transferOut(usbEp,d.slice(i,i+4096));
    else{const w=port.writable.getWriter();try{for(let i=0;i<d.length;i+=1024)await w.write(d.slice(i,i+1024))}finally{w.releaseLock()}}}
   toast(T(c?T('ส่งไปเครื่องพิมพ์แล้ว'):'เชื่อมต่อเครื่องพิมพ์แล้ว'))}
- catch(e){if(kind==='usb')usbDev=null;else port=null;
-  toast(e.name==='NotFoundError'?T(T('ยังไม่ได้เลือกเครื่องพิมพ์')):kind==='usb'&&(e.name==='SecurityError'||e.name==='NetworkError')?T('Windows ใช้เครื่องพิมพ์นี้อยู่ ให้เลือกวิธี "พอร์ต COM" หรือ "ระบบพิมพ์ของเครื่อง" แล้วเลือก XP-58 ในหน้าต่างพิมพ์'):/[\u0E00-\u0EFF]/.test(e.message)?e.message:T(T('พิมพ์ไม่สำเร็จ ตรวจว่าเครื่องพิมพ์เปิดอยู่แล้วลองใหม่')))}
+ catch(e){dbg(kind+' ERR '+e.name+': '+e.message);if(kind==='usb')usbDev=null;else port=null;
+  toast(kind==='serial'&&e.name==='NetworkError'?T('เปิดพอร์ตไม่ได้ ตรวจว่าเครื่องพิมพ์เปิดอยู่ จับคู่บลูทูธแล้ว และไม่ได้ต่ออยู่กับแอปอื่น'):e.name==='NotFoundError'?T(T('ยังไม่ได้เลือกเครื่องพิมพ์')):kind==='usb'&&(e.name==='SecurityError'||e.name==='NetworkError')?T('Windows ใช้เครื่องพิมพ์นี้อยู่ ให้เลือกวิธี "พอร์ต COM" หรือ "ระบบพิมพ์ของเครื่อง" แล้วเลือก XP-58 ในหน้าต่างพิมพ์'):/[\u0E00-\u0EFF]/.test(e.message)?e.message:T(T('พิมพ์ไม่สำเร็จ ตรวจว่าเครื่องพิมพ์เปิดอยู่แล้วลองใหม่')))}
  pBusy=false}
 async function pickPrinter(kind){if(kind==='usb'||kind==='serial')return directPrint(null,kind,true);
  if(kind==='ble'){btDev=btChar=null;try{await btConnect();toast(T('เชื่อมต่อเครื่องพิมพ์แล้ว'))}catch(e){toast(e.name==='NotFoundError'?T(T('ยังไม่ได้เลือกเครื่องพิมพ์')):T(T('พิมพ์ไม่สำเร็จ ตรวจว่าเครื่องพิมพ์เปิดอยู่แล้วลองใหม่')))}return}
  toast(T('วิธีพิมพ์นี้ไม่ต้องเลือกเครื่อง'))}
-function printCanvas(c){
- if(cfg.print==='ble')return btPrint(c);
- if(cfg.print==='usb'||cfg.print==='serial')return directPrint(c,cfg.print);
- if(cfg.print==='rawbt'){let left=false;const f=()=>{if(document.hidden)left=true};document.addEventListener('visibilitychange',f);
+function printCanvas(c,method){const m=method||cfg.print;
+ if(m==='ble')return btPrint(c);
+ if(m==='usb'||m==='serial')return directPrint(c,m);
+ if(m==='rawbt'){dbg('RawBT '+toBytes(c).length+'B');let left=false;const f=()=>{if(document.hidden)left=true};document.addEventListener('visibilitychange',f);
   setTimeout(()=>{document.removeEventListener('visibilitychange',f);if(!left)toast(T('ไม่เปิดแอป RawBT? ติดตั้งแอป RawBT จาก Play Store ก่อน'))},2500);
   location.href='rawbt:base64,'+escpos(c);return}
  if(Array.isArray(c))return toast(T('วิธีพิมพ์นี้ทดสอบข้อความไม่ได้'));
  // หน้าเดียวตามความกว้างม้วนกระดาษ ความยาวตามบิล
  let st=$('#pg');if(!st){st=document.createElement('style');st.id='pg';document.head.append(st)}
- st.textContent='@page{size:'+(cfg.paper===576?80:58)+'mm '+Math.ceil(c.height/c.width*(cfg.paper===576?80:58))+'mm;margin:0}';
+ st.textContent='@page{size:'+(cfg.paper===576?80:cfg.paper===800?100:58)+'mm '+Math.ceil(c.height/c.width*(cfg.paper===576?80:cfg.paper===800?100:58))+'mm;margin:0}';
  const img=new Image();img.onload=()=>window.print();img.src=c.toDataURL();$('#printArea').replaceChildren(img)}
 
 /* ---------- สติกเกอร์ บาร์โค้ด / QR ---------- */
@@ -1721,16 +1776,30 @@ function sticker(id){const p=products.find(x=>x.id===id);
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function settingsView(){const opt=(v,t,cur)=>`<option value="${v}" ${v==cur?'selected':''}>${T(t)}</option>`;
  $('#view').innerHTML=`<div class="card"><label>${T('ชื่อร้าน')}</label><input id="shop" value="${esc(T(cfg.shop))}"><label>${T('สกุลเงิน')}</label><select id="cur">${opt('₭','กีบ ₭',cfg.cur)}${opt('บาท','บาท',cfg.cur)}</select>
- <label>${T('ขนาดกระดาษ')}</label><select id="paper">${opt(384,'58 มม.',cfg.paper)}${opt(576,'80 มม.',cfg.paper)}</select>
- <label>${T('วิธีพิมพ์')}</label><select id="print">${opt('rawbt','บลูทูธ ผ่านแอป RawBT (สำรอง)',cfg.print)}${opt('usb','USB (คอมพิวเตอร์)',cfg.print)}${opt('serial','พอร์ต COM / บลูทูธบนคอมพิวเตอร์',cfg.print)}${opt('ble','บลูทูธโดยตรง (แนะนำ ไม่ต้องใช้แอปอื่น)',cfg.print)}${opt('system','ระบบพิมพ์ของเครื่อง (Wi-Fi / AirPrint)',cfg.print)}</select>
- <p class="mute">${T('วิธีต่อ (Android): เปิดเครื่องพิมพ์ เลือกวิธีพิมพ์ "บลูทูธโดยตรง" กด "เลือกเครื่องพิมพ์ใหม่" แล้วเลือกเครื่องพิมพ์ (เช่น Printer001) ไม่ต้องจับคู่ในตั้งค่า Android ไม่ต้องใช้แอป RawBT และตั้งกระดาษ 58 มม.')}</p><p class="mute">${T('คอมพิวเตอร์: เสียบสาย USB แล้วเลือก "USB" หรือ "พอร์ต COM" กด "เลือกเครื่องพิมพ์ใหม่" ถ้าไม่มีรายการ ให้เลือก "ระบบพิมพ์ของเครื่อง" แล้วเลือก XP-58 ในหน้าต่างพิมพ์')}</p><label>${T('รูปแบบส่งภาพ (ถ้าใบเสร็จว่างเปล่า ให้ลองอีกแบบ)')}</label><select id="rmode">${opt('v0','มาตรฐาน (GS v 0)',cfg.rmode)}${opt('esc','เครื่องรุ่นเก่า (ESC *)',cfg.rmode)}</select><label>${T('ความเร็วบลูทูธ')}</label><select id="chunk">${opt(20,'ช้าแต่ชัวร์ (20 ไบต์)',cfg.chunk)}${opt(100,'ปานกลาง (100 ไบต์)',cfg.chunk)}${opt(180,'เร็ว (180 ไบต์)',cfg.chunk)}</select><label>${T('เตือนเมื่อสต๊อกเหลือไม่เกิน')}</label><input id="low" type="number" value="${cfg.low}"><label>${T('หมวดหมู่สินค้า (คั่นด้วยจุลภาค ,)')}</label><input id="cats" value="${esc(cfg.cats)}"><label>${T('ข้อความท้ายใบเสร็จ')}</label><input id="footer" value="${esc(T(cfg.footer))}">
+ <label>${T('ขนาดกระดาษ')}</label><select id="paper">${opt(384,'58 มม.',cfg.paper)}${opt(576,'80 มม.',cfg.paper)}${opt(800,'100 มม. (4 นิ้ว)',cfg.paper)}</select>
+ <label>${T('วิธีพิมพ์')}</label><select id="print">${opt('rawbt','บลูทูธ ผ่านแอป RawBT (สำรอง)',cfg.print)}${opt('serial','บลูทูธ Serial / พอร์ต COM (แนะนำ)',cfg.print)}${opt('ble','บลูทูธโดยตรง BLE (ทางเลือก)',cfg.print)}${opt('usb','USB (คอมพิวเตอร์)',cfg.print)}${opt('system','ระบบพิมพ์ของเครื่อง (Wi-Fi / AirPrint)',cfg.print)}</select>
+ <p class="mute">${T('วิธีต่อ (Android): เปิดเครื่องพิมพ์ จับคู่บลูทูธในตั้งค่า Android ก่อน (ครั้งแรก) เลือกวิธีพิมพ์ "บลูทูธ Serial" กด "เลือกเครื่องพิมพ์ใหม่" แล้วเลือกเครื่อง (เช่น XP-480B) ไม่ต้องใช้แอปอื่น')}</p><p class="mute">${T('คอมพิวเตอร์: เสียบสาย USB แล้วเลือก "USB" หรือ "พอร์ต COM" กด "เลือกเครื่องพิมพ์ใหม่" ถ้าไม่มีรายการ ให้เลือก "ระบบพิมพ์ของเครื่อง" แล้วเลือก XP-58 ในหน้าต่างพิมพ์')}</p><label>${T('ภาษาคำสั่งเครื่องพิมพ์')}</label><select id="pl">${opt('escpos','ESC/POS (เครื่องพิมพ์ใบเสร็จ เช่น XP-58)',cfg.pl)}${opt('tspl','TSPL (เครื่องพิมพ์ฉลาก เช่น XP-480B)',cfg.pl)}</select><label>${T('ชนิดกระดาษ')}</label><select id="pgap">${opt('0','ต่อเนื่อง (ใบเสร็จ)',cfg.gap?'1':'0')}${opt('1','ฉลากมีช่อง (สติกเกอร์)',cfg.gap?'1':'0')}</select>
+ <label>${T('รูปแบบส่งภาพ (ถ้าใบเสร็จว่างเปล่า ให้ลองอีกแบบ)')}</label><select id="rmode">${opt('v0','มาตรฐาน (GS v 0)',cfg.rmode)}${opt('esc','เครื่องรุ่นเก่า (ESC *)',cfg.rmode)}</select><label>${T('ความเร็วบลูทูธ')}</label><select id="chunk">${opt(20,'ช้าแต่ชัวร์ (20 ไบต์)',cfg.chunk)}${opt(100,'ปานกลาง (100 ไบต์)',cfg.chunk)}${opt(180,'เร็ว (180 ไบต์)',cfg.chunk)}</select><label>${T('เตือนเมื่อสต๊อกเหลือไม่เกิน')}</label><input id="low" type="number" value="${cfg.low}"><label>${T('หมวดหมู่สินค้า (คั่นด้วยจุลภาค ,)')}</label><input id="cats" value="${esc(cfg.cats)}"><label>${T('ข้อความท้ายใบเสร็จ')}</label><input id="footer" value="${esc(T(cfg.footer))}">
  <label class="row"><input type="checkbox" id="oversell" ${cfg.oversell?'checked':''}> ${T('อนุญาตให้ขายเกินสต๊อก')}</label><button class="pri wide" id="save">${T('บันทึก')}</button>
- <button id="pick" class="wide">${T('เลือกเครื่องพิมพ์ใหม่')}</button><button id="test" class="wide">${T('ทดสอบพิมพ์')}</button><button id="testtxt" class="wide">${T('ทดสอบข้อความ (ไม่ใช้ภาพ)')}</button></div>
+ <button id="pick" class="wide">${T('เลือกเครื่องพิมพ์ใหม่')}</button><button id="test" class="wide">${T('ทดสอบพิมพ์')}</button><button id="testtxt" class="wide">${T('ทดสอบข้อความ (ไม่ใช้ภาพ)')}</button><button id="calib" class="wide">${T('ปรับเทียบกระดาษ (ทดลอง)')}</button></div>
+ <div class="card"><b>🔧 ${T('ทดสอบเครื่องพิมพ์')}</b><p class="mute">${T('ก่อนทดสอบ ให้กด "บันทึก" ที่ตั้งค่าด้านบนก่อน')}</p><p class="mute">${T('เครื่องพิมพ์ที่เชื่อมอยู่')}: <b id="pstat"></b></p>
+ ${[['ble','บลูทูธโดยตรง'],['serial','Serial (ถ้า Chrome รองรับ)'],['rawbt','แอป RawBT']].map(([k,t],i)=>`<div style="margin-top:10px"><b>${i+1}) ${T(t)}</b></div><div class="row" style="margin-top:6px"><button class="grow" data-pt="${k}:text">${T('ข้อความ')}</button><button class="grow" data-pt="${k}:bill">${T('ใบเสร็จ')}</button></div>`).join('')}
+ <label>${T('บันทึกเหตุการณ์')}</label><pre id="plog" class="plog"></pre><button id="plogcp" class="wide">${T('คัดลอกบันทึก')}</button></div>
+ <div class="card"><b>ℹ️ ${T('เวอร์ชัน')} ${APP_VERSION}</b><div class="mute">${APP_BUILD}</div><div class="mute" style="margin-top:6px">${T('มีอะไรใหม่')}:</div><ul class="mute" style="margin:4px 0 10px;padding-left:20px">${CHANGES.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="row"><button class="grow" id="chk">${T('ตรวจสอบอัปเดต')}</button><button class="grow" id="force">${T('บังคับโหลดใหม่')}</button></div><p id="chkmsg" class="mute"></p></div>
  <div class="card"><b>${T('สำรองข้อมูล')}</b><p class="mute">${T('ข้อมูลอยู่ในเครื่องนี้เท่านั้น ควรสำรองทุกวัน')}</p><button id="exp">${T('ดาวน์โหลดไฟล์สำรอง')}</button><label>${T('กู้คืนจากไฟล์สำรอง')}</label><input type="file" id="imp" accept=".json"></div>`;
  // ค่าเริ่มต้นที่ไม่ได้แก้จะเก็บเป็นคีย์เดิม เพื่อให้เปลี่ยนภาษาตามได้
  const keep=(v,old)=>v===T(old)?old:v;
- $('#save').onclick=async()=>{cat='';cfg={...cfg,pm:4,rmode:$('#rmode').value,chunk:Number($('#chunk').value),cats:$('#cats').value,shop:keep($('#shop').value.trim()||DEF[mode].shop,cfg.shop),cur:$('#cur').value,paper:Number($('#paper').value),print:$('#print').value,low:Number($('#low').value),footer:keep($('#footer').value,cfg.footer),oversell:$('#oversell').checked};await tx(['meta'],t=>t.objectStore('meta').put(cfg,'cfg'));await load();render();toast(T('บันทึกแล้ว'))};
+ $('#save').onclick=async()=>{cat='';cfg={...cfg,pm:5,pl:$('#pl').value,gap:$('#pgap').value==='1',rmode:$('#rmode').value,chunk:Number($('#chunk').value),cats:$('#cats').value,shop:keep($('#shop').value.trim()||DEF[mode].shop,cfg.shop),cur:$('#cur').value,paper:Number($('#paper').value),print:$('#print').value,low:Number($('#low').value),footer:keep($('#footer').value,cfg.footer),oversell:$('#oversell').checked};await tx(['meta'],t=>t.objectStore('meta').put(cfg,'cfg'));await load();render();toast(T('บันทึกแล้ว'))};
  $('#pick').onclick=()=>pickPrinter($('#print').value);
+
+ const stat=()=>{const e=$('#pstat');if(e)e.textContent=btDev&&btChar&&btDev.gatt.connected?(btDev.name||'BLE'):T('ยังไม่เชื่อมต่อ')};stat();$('#plog').textContent=plog.slice(-14).join('\n');
+ document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=async()=>{const[k,w]=b.dataset.pt.split(':');await printCanvas(w==='text'?testBytes():receipt({id:Date.now(),items:[{name:'ทดสอบ ภาษาไทย ທົດສອບ ພາສາລາວ',qty:1,price:1000}],total:1000,paid:1000,change:0}),k);setTimeout(stat,1500)});
+ $('#plogcp').onclick=async()=>{try{await navigator.clipboard.writeText(plog.join('\n'));toast(T('คัดลอกแล้ว'))}catch(e){}};
+ $('#chk').onclick=async()=>{const m=$('#chkmsg');try{const t=await(await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text(),v=/APP_VERSION='(\d[^']*)'/.exec(t);
+  m.textContent=!v?T('ตรวจไม่ได้'):v[1]===APP_VERSION?T('เป็นเวอร์ชันล่าสุดแล้ว')+' ('+v[1]+')':T('มีเวอร์ชันใหม่')+' '+v[1]+' → '+T('กด "บังคับโหลดใหม่"')}catch(e){m.textContent=T('ตรวจไม่ได้ (ต้องต่ออินเทอร์เน็ต และใช้แบบเว็บ)')}};
+ $('#force').onclick=async()=>{try{for(const k of await caches.keys())await caches.delete(k);for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}location.reload()};
+ $('#calib').onclick=()=>printCanvas(calibBytes());
  $('#testtxt').onclick=()=>printCanvas(testBytes());
  $('#test').onclick=()=>printSale({id:Date.now(),items:[{name:'ทดสอบ ภาษาไทย ທົດສອບ ພາສາລາວ',qty:1,price:1000}],total:1000,paid:1000,change:0});
  $('#exp').onclick=()=>download(`pos-backup-${mode}-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify({mode,products,sales,jobs,cfg}),'application/json');
@@ -1739,9 +1808,9 @@ function settingsView(){const opt=(v,t,cur)=>`<option value="${v}" ${v==cur?'sel
   ask(T('แทนที่ข้อมูลทั้งหมดด้วยไฟล์สำรองนี้?'),async()=>{try{await tx(['products','sales','jobs','meta'],t=>{for(const s of['products','sales','jobs']){const o=t.objectStore(s);o.clear();d[s].forEach(x=>o.put(x))}t.objectStore('meta').put(d.cfg||cfg,'cfg')});cart=[];await load();render();toast(T('กู้คืนแล้ว'))}catch(err){toast(T('กู้คืนไม่สำเร็จ'))}})}catch(err){toast(T('ไฟล์สำรองไม่ถูกต้อง'))}}}
 
 /* ---------- โครงหน้า ---------- */
-const tabs={sell:['🛒','ขาย',sellView],repair:['🔧','งานซ่อม',repairView],products:['📦','สินค้า',()=>listView(false)],stock:['📥','สต๊อก',()=>listView(true)],report:['📊','รายงาน',reportView],settings:['⚙️','ตั้งค่า',settingsView]};
+const tabs={sell:['🛒','ขาย',sellView],repair:['🔧','งานซ่อม',repairView],products:['📦','สินค้า',()=>listView(false)],stock:['📥','สต๊อก',()=>listView(true)],count:['📋','นับสต๊อก',countView],report:['📊','รายงาน',reportView],settings:['⚙️','ตั้งค่า',settingsView]};
 function render(){document.documentElement.lang=lang;$('#view').className='v-'+tab;document.body.classList.toggle('phone',mode==='phone');document.body.classList.remove('has-cart');
- $('#title').textContent=T(cfg.shop);$('#modeBtn').textContent=(mode==='phone'?'📱 '+T('ร้านมือถือ'):'🏪 '+T('ร้านชำ/ส่ง'))+' ▾';$('#langBtn').textContent=lang==='th'?'ລາວ':'ไทย';
+ $('#title').textContent=T(cfg.shop);$('#ver').textContent='v'+APP_VERSION;$('#modeBtn').textContent=(mode==='phone'?'📱 '+T('ร้านมือถือ'):'🏪 '+T('ร้านชำ/ส่ง'))+' ▾';$('#langBtn').textContent=lang==='th'?'ລາວ':'ไทย';
  $('#nav').innerHTML=Object.entries(tabs).filter(([k])=>k!=='repair'||mode==='phone').map(([k,v])=>`<button data-tab="${k}" class="${k===tab?'on':''}"><i>${v[0]}</i>${T(v[1])}</button>`).join('');tabs[tab][2]()}
 async function setMode(m){close();if(m===mode)return;db.close();mode=m;setPref('pos-mode',m);cart=[];tab='sell';query='';cat='';cfg=defaults();db=await openDB();await load();render()}
 $('#langBtn').onclick=()=>{lang=lang==='th'?'lo':'th';setPref('pos-lang',lang);render()};
